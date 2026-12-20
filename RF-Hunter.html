@@ -4086,7 +4086,7 @@ function begin(){
   el('score').textContent=pad(0);el('combo').textContent=''
   hud()
  }
- el('gameOptions').hidden=true
+ el('gameOptions').hidden=true;el('mission').hidden=false
  mode='play';panel.hidden=true;pauseBtn.disabled=false
  el('progress').hidden=false;sky.style.cursor='none';el('pauseIcon').setAttribute('d','M5 3h5v18H5zm9 0h5v18h-5z')
  pauseBtn.setAttribute('aria-label','Pause')
