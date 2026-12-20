@@ -1,43 +1,24 @@
 # RF Hunter
 
-A browser arcade game where you aim an antenna and fire RF lightning bolts at aircraft crossing pixel-art landscapes and world landmarks.
+A self-contained browser arcade game where you aim an antenna and fire RF lightning bolts at aircraft crossing illustrated landscapes and world landmarks.
 
 ## Play
 
-Open **[RF-Hunter.html](RF-Hunter.html)** in a modern desktop or mobile browser. The game is self-contained and has no build step or external dependencies.
+Open **[RF-Hunter.html](RF-Hunter.html)** in a modern desktop or mobile browser. No build step or external dependencies are required.
 
-## Game modes
+## Classic gameplay
 
-- **Sprint — 30 seconds:** a quick, high-pressure round.
-- **Classic — 60 seconds:** the standard challenge.
-- **Endurance — 90 seconds:** a longer run with more time to build a streak.
+- One classic **60-second round**.
+- Aim with the arrow keys or pointer, then fire with Space or click.
+- Build a score multiplier by landing consecutive hits.
+- Golden aircraft are worth bonus points.
+- Landscape-specific rare events and wildlife add variety between rounds.
 
-## Skill levels
+The game uses the original classic flow: no difficulty selector, Sprint or Endurance modes, evasive aircraft, or Crosswind event.
 
-- **Rookie:** slower aircraft and a smaller mission target.
-- **Pilot:** the standard balance.
-- **Ace:** faster aircraft, more traffic, and a tougher mission.
+## Landscapes and visual details
 
-## Aircraft and gameplay events
-
-Aircraft have more varied flight behavior: some make evasive moves, special-marked aircraft award bonus points, and formation flybys bring groups across the screen. Watch for timed round events:
-
-- **Formation Flyby:** tag all three aircraft in a coordinated group.
-- **Double Points:** tags earn twice their normal score.
-- **Golden Rush:** bonus aircraft enter the playfield.
-- **Tailwind:** aircraft move faster for a short time.
-- **Crosswind:** gusts push aircraft off their usual flight paths.
-- **Radar Sweep:** a visual radar pulse helps track the traffic.
-
-Events are selected for each round, so the sequence changes between plays. Existing landscape-specific rare events continue to appear as well.
-
-## Visual world pass
-
-Wildlife sprites now have additional feather, coat, scale, and highlight detailing. Landmark environments have been expanded with a pressurised Moon Base habitat complex, a more developed Spaceport launch gantry and vehicle area, a detailed radio-telescope array at the Radar Observatory, and a layered Pirate Cove island chain with clearer depth and shoreline perspective.
-
-## Missions and scoring
-
-Each round includes a tag-count mission. Complete it to earn a **1,000-point bonus**. Consecutive hits build a multiplier up to 4×, and golden aircraft are worth extra points. End-of-round grades reflect accuracy.
+The world includes varied natural environments, landmarks, wildlife, and weather. Recent visual work adds subtle feather, coat, scale, and highlight details to animal illustrations; keeps the expanded Moon Base habitat; and uses the more detailed Claude-designed Spaceport and Pirate Cove environments. The Radar Observatory has been removed, and Antarctica no longer has the falling-glacier animation.
 
 ## Controls
 
@@ -52,8 +33,8 @@ Each round includes a tag-count mission. Complete it to earn a **1,000-point bon
 
 ## Progress
 
-High score and career totals are saved locally in the browser using `localStorage`. They are not uploaded to a server.
+Your high score is saved locally in the browser using `localStorage`. It is not uploaded to a server.
 
 ## Repository
 
-The playable release is currently maintained as the single bundled `RF-Hunter.html` file.
+The playable game is maintained as the single bundled `RF-Hunter.html` file.
