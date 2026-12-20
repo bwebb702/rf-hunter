@@ -29,6 +29,13 @@ canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
 #info{background:#141436f5;border:3px solid #8e86d0;border-radius:8px;padding:1em 2em;margin-bottom:18px;text-align:center;box-shadow:0 5px #191632;font-size:clamp(14px,1.35vw,23px);line-height:1.6}
 #info b{font-size:1.6em;color:var(--yellow)}#info:empty,[hidden]{display:none!important}
 #combo{position:absolute;top:4%;left:3%;font-size:clamp(16px,1.8vw,26px);color:var(--yellow);text-shadow:2px 2px #22163b;pointer-events:none}
+#mission{position:absolute;top:4%;right:2.5%;min-width:190px;padding:8px 12px;background:#10142bdc;border:2px solid #5d9ba5;border-radius:6px;text-align:right;pointer-events:none;text-shadow:1px 2px #111}
+#missionLabel{display:block;color:#b9dce8;font-size:11px;letter-spacing:1px}#missionCount{display:block;color:var(--yellow);font-size:20px;margin-top:3px}
+#gameOptions{display:flex;flex-direction:column;gap:8px;align-items:center;margin:0 0 14px;pointer-events:auto}
+.optionRow{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.optionRow button{padding:7px 11px;font-size:12px;letter-spacing:.5px;border:1px solid #686a9d;background:#1a1b3e;box-shadow:0 2px #08091d}
+.optionRow button[aria-pressed=true]{color:#17132a;background:linear-gradient(#fff08c,#ffd34a);border-color:#fff1a0;box-shadow:0 2px #a85d2a;font-weight:900}
+.optionCaption{font-size:10px;letter-spacing:2px;color:#aaaed4;margin-right:3px;align-self:center}
+@media(max-width:620px){#mission{top:2%;right:2%;min-width:0;padding:5px 7px}#missionLabel{font-size:9px}#missionCount{font-size:16px}.optionRow button{padding:6px 8px;font-size:10px}#gameOptions{gap:5px;margin-bottom:9px}}
 footer{height:clamp(52px,7.6vh,72px);background:#10112c;border-top:2px solid #353663;justify-content:center;gap:4vw;color:#cccced;font-size:14px;letter-spacing:1px}
 footer span{gap:5px}kbd{padding:4px 8px;border:1px solid #616291;box-shadow:0 2px #454775;border-radius:4px;color:white;background:#252649;font:bold 14px monospace}
 kbd:last-child{margin-right:6px}.mobile{display:none}
@@ -75,10 +82,15 @@ kbd:last-child{margin-right:6px}.mobile{display:none}
 <main>
 <canvas id="sky" aria-label="RF Hunter aircraft tagging game"></canvas>
 <div id="progress" hidden></div><div id="combo"></div>
+<div id="mission" hidden><span id="missionLabel">MISSION</span><strong id="missionCount">0/0</strong></div>
 <div id="panel">
 <canvas id="logo" width="400" height="75" aria-label="RF Hunter"></canvas>
 <div id="hint">Tag as many aircraft as you can in 60 seconds.</div>
 <div id="info" aria-live="polite"></div>
+<div id="gameOptions" aria-label="Game settings">
+ <div class="optionRow"><span class="optionCaption">MODE</span><button type="button" data-mode="sprint" aria-pressed="false">SPRINT · 30s</button><button type="button" data-mode="classic" aria-pressed="true">CLASSIC · 60s</button><button type="button" data-mode="endurance" aria-pressed="false">ENDURANCE · 90s</button></div>
+ <div class="optionRow"><span class="optionCaption">SKILL</span><button type="button" data-difficulty="calm" aria-pressed="false">ROOKIE</button><button type="button" data-difficulty="standard" aria-pressed="true">PILOT</button><button type="button" data-difficulty="ace" aria-pressed="false">ACE</button></div>
+</div>
 <button id="start">START GAME</button>
 </div>
 <div id="selector" role="group" aria-label="Background">
@@ -3639,9 +3651,13 @@ function radar(){
  }
  c.restore()
 }
+const modeSettings={sprint:{seconds:30,label:'SPRINT'},classic:{seconds:60,label:'CLASSIC'},endurance:{seconds:90,label:'ENDURANCE'}}
+const difficultySettings={calm:{speed:.82,planes:4,mission:9},standard:{speed:1,planes:5,mission:13},ace:{speed:1.22,planes:6,mission:17}}
+let selectedMode='classic',selectedDifficulty='standard',roundDuration=60,missionGoal=13,missionProgress=0,missionDone=false
+let career={games:0,tags:0,bestStreak:0}
 let planes=[],mode='ready',time=60,pts=0,hits=0,shots=0,high=0,streak=0,longest=0,prior=0
 let keys={},cool=0,flash=0,t=0,audio,mute=false,bursts=[],bolt=[],goldTime=46
-try{high=Number(localStorage.rfBest)||0;mute=localStorage.rfMute==='true'}catch{}
+try{high=Number(localStorage.rfBest)||0;mute=localStorage.rfMute==='true';career=Object.assign(career,JSON.parse(localStorage.rfCareer||'{}'))}catch{}
 const pad=n=>String(n).padStart(6,'0')
 el('best').textContent=pad(high)
 function beep(freq,end,delay=0,volume=.075){
@@ -3663,7 +3679,7 @@ function spawn(i,initial=false){
  const d=initial?(i%2?-1:1):Math.random()<.5?-1:1
  const a=initial?[.21,.83,.14,.68,.42][i]*W:(d>0?-36:W+36)
  const base=H*([.122,.54,.65,.337,.435,.23][i]+rand(-.009,.009))
- return {i,d,a,b:base,base,scale:types[i].size,tag:false,speed:types[i].speed*rand(.94,1.06),phase:rand(0,tau)}
+ return {i,d,a,b:base,base,scale:types[i].size,tag:false,speed:types[i].speed*difficultySettings[selectedDifficulty].speed*rand(.94,1.06),phase:rand(0,tau)}
 }
 // Each landscape has a cached terrain layer and its own changing weather.
 const locations=[
@@ -4008,7 +4024,11 @@ function fire(){
  if(p.kind==='saucer')saucerTagged=true
  p.tag=true;hits++;streak++;longest=Math.max(longest,streak)
  const mult=Math.min(4,1+Math.floor(streak/3)),award=(p.value??types[p.i].value)*mult
- pts+=award;el('score').textContent=pad(pts);flash=.48
+ pts+=award;flash=.48
+ missionProgress++
+ el('missionCount').textContent=Math.min(missionProgress,missionGoal)+'/'+missionGoal
+ if(!missionDone&&missionProgress>=missionGoal){missionDone=true;pts+=1000;bursts.push({a:A,b:B,age:0,label:'MISSION +1000',bonus:true});beep(1320,2200,.08);beep(1760,2400,.18)}
+ el('score').textContent=pad(pts)
  el('combo').textContent=streak>=2?streak+' STREAK'+(mult>1?'  ×'+mult:''):''
  bursts.push({a:A,b:B,age:0,label:(p.value?'UFO +':'+')+award,bonus:!!p.value||p.i===5})
  beep(960+mult*120,1680,.05)
@@ -4045,10 +4065,10 @@ function effects(){
  }
 }
 function hud(){
- const n=Math.ceil(time)
- el('timer').textContent=n>=60?'01:00':'00:'+String(n).padStart(2,'0')
+ const n=Math.ceil(time),minutes=Math.floor(n/60),seconds=n%60
+ el('timer').textContent=String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0')
  el('clock').style.color=n<=10?'#ff826d':white
- el('progress').style.transform='scaleX('+time/60+')'
+ el('progress').style.transform='scaleX('+time/roundDuration+')'
 }
 function begin(){
  if(mode==='play')return
@@ -4056,12 +4076,17 @@ function begin(){
   if(mode==='over'&&!chosen)setScene(levels.filter(i=>i!==scene)[Math.floor(rand(0,levels.length-1))],false)
   chosen=false
   rollEvents()
-  time=60;pts=shots=hits=cool=flash=streak=longest=0;goldTime=46;prior=high
+  roundDuration=modeSettings[selectedMode].seconds
+  time=roundDuration;pts=shots=hits=cool=flash=streak=longest=0;goldTime=roundDuration-14;prior=high
+  missionGoal=Math.max(5,Math.round(difficultySettings[selectedDifficulty].mission*roundDuration/60));missionProgress=0;missionDone=false
+  el('missionLabel').textContent=modeSettings[selectedMode].label+' MISSION · TAG AIRCRAFT'
+  el('missionCount').textContent='0/'+missionGoal;el('mission').hidden=false
   bursts=[];bolt=[];x=X;y=H*.4
-  planes=Array.from({length:5},(_,i)=>spawn(i,true))
+  planes=Array.from({length:difficultySettings[selectedDifficulty].planes},(_,i)=>spawn(i%5,true))
   el('score').textContent=pad(0);el('combo').textContent=''
   hud()
  }
+ el('gameOptions').hidden=true
  mode='play';panel.hidden=true;pauseBtn.disabled=false
  el('progress').hidden=false;sky.style.cursor='none';el('pauseIcon').setAttribute('d','M5 3h5v18H5zm9 0h5v18h-5z')
  pauseBtn.setAttribute('aria-label','Pause')
@@ -4069,17 +4094,22 @@ function begin(){
 }
 function stop(done){
  if(mode!=='play')return
- if(done)chosen=false
- mode=done?'over':'paused';keys={};touch=null;panel.hidden=false;sky.style.cursor=''
+ if(done){chosen=false;career.games++;career.tags+=hits;career.bestStreak=Math.max(career.bestStreak,longest);try{localStorage.rfCareer=JSON.stringify(career)}catch{}}
+ mode=done?'over':'paused';keys={};touch=null;panel.hidden=false;sky.style.cursor='';el('mission').hidden=true
+ el('gameOptions').hidden=!done
  el('pauseIcon').setAttribute('d','M5 3l15 9-15 9z');pauseBtn.disabled=done
  pauseBtn.setAttribute('aria-label','Resume')
  logo.hidden=true;el('hint').hidden=true
- el('info').innerHTML=done?'<b>'+(pts>prior?'NEW BEST!':'TIME UP')+'</b><br>'+pts+' points · Best '+high+'<br>'+hits+' tags · '+Math.round(hits*100/(shots||1))+'% accuracy<br>Best streak '+longest:'<b>PAUSED</b><br>Every 3 hits in a row adds<br>another multiplier, up to 4×.<br>Golden planes are worth 500.'
+ const accuracy=Math.round(hits*100/(shots||1)),grade=accuracy>=85?'S':accuracy>=70?'A':accuracy>=55?'B':accuracy>=35?'C':'D'
+ el('info').innerHTML=done?'<b>'+(pts>prior?'NEW BEST!':'TIME UP')+' · '+grade+'</b><br>'+pts+' points · '+modeSettings[selectedMode].label+' / '+selectedDifficulty.toUpperCase()+'<br>'+hits+' tags · '+accuracy+'% accuracy · Best streak '+longest+'<br>'+(missionDone?'MISSION COMPLETE · +1000 BONUS':'Mission: '+missionProgress+'/'+missionGoal+' aircraft')+'<br>Career: '+career.games+' rounds · '+career.tags+' tags · Record streak '+career.bestStreak:'<b>PAUSED</b><br>Every 3 hits in a row adds<br>another multiplier, up to 4×.<br>Complete the mission for +1000.<br>Golden planes are worth 500.'
  start.textContent=done?'PLAY AGAIN':'RESUME'
  if(done){beep(620,600);beep(480,400,.15);beep(330,300,.3)}
 }
 let touch=null
 start.onclick=begin
+
+for(const button of document.querySelectorAll('[data-mode]'))button.addEventListener('click',()=>{selectedMode=button.dataset.mode;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))})
+for(const button of document.querySelectorAll('[data-difficulty]'))button.addEventListener('click',()=>{selectedDifficulty=button.dataset.difficulty;document.querySelectorAll('[data-difficulty]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))})
 pauseBtn.onclick=()=>mode==='play'?stop(false):begin()
 el('sound').onclick=()=>{mute=!mute;try{localStorage.rfMute=String(mute)}catch{}updateSound();beep(700,900)}
 el('full').hidden=!document.fullscreenEnabled
@@ -4146,7 +4176,7 @@ function advance(dt){
  }
  for(let j=planes.length-1;j>=0;j--){
   const p=planes[j]
-  p.a+=dt*p.d*(W+72)*p.speed*(1+(60-time)*.011)*(p.tag?1.65:1)
+  p.a+=dt*p.d*(W+72)*p.speed*(1+(roundDuration-time)*.011)*(p.tag?1.65:1)
   p.b=p.base+Math.sin(t*1.85+p.phase)*(p.i===2?7:3)
   if(p.a>W+38||p.a< -38){
    if(p.i===5)planes.splice(j,1)
