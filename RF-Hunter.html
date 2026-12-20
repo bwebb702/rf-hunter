@@ -2706,12 +2706,13 @@ function walker(name,x,y,s=1,dir=1,variant=0){
   for(let j=0;j<4;j++){
    if(j>1&&name==='Ostrich')continue
    const x0=name==='Ostrich'?0:j<2?-7:6
-   const f=phase+j*Math.PI+(j>=2?2.6:0),step=Math.sin(f)*3.4
-   const lift=Math.max(0,Math.cos(f)),foot=-1-2.7*lift
+   const f=phase+j*Math.PI+(j>=2?2.6:0),lift=Math.max(0,Math.sin(f)),step=-Math.cos(f)*3.8
+   const foot=-1-3.1*lift
    const knee=x0+step*.45+(j<2?1:-1),ankle=x0+step*.8+(j<2?-1:1)*lift*2
    const near=j%2,coat=near?shade:'#493134'
    line(coat,cat||bull?4.8:3.4,x0,-body+1,knee,-legs*.68)
    line(coat,cat?2.7:1.85,knee,-legs*.68,ankle,-legs*.37,x0+step,foot)
+   if(near){oval(x0,-body+1,2.7,3.1,shade);oval(ankle,-legs*.37,1.25,1.6,coat)}
    oval(knee,-legs*.68,1.45,1.75,coat)
    if(near)line('#ffe3b888',.74,knee+.8,-legs*.68,ankle+.6,-legs*.37,x0+step+.5,foot)
    if(stag)line('#dbc8a9',1.35,ankle,-legs*.37,x0+step,foot)
@@ -2837,6 +2838,51 @@ function walker(name,x,y,s=1,dir=1,variant=0){
   line('#fff0c988',.7,u-2,h-3,u+1,h-4,u+3,h-3)
  },dir)
 }
+function camel(x,y,s=1,dir=1,variant=0){
+ sight('Camel',x,y,s,()=>{
+  const phase=t*2.35+variant*1.7
+  const coat=gradient(-18,19,'#e9c18a','#bd8955','#805538')
+  const dark='#68452f',light='#f3d3a0'
+  oval(0,0,22,2.5,'#17152655')
+  // Far legs first; each knee and hock flexes as the foot swings forward.
+  for(let j=0;j<4;j++){
+   const rear=j<2,near=j%2===0,root=rear?-10:9
+   const q=phase+j*Math.PI+(j>=2?1.15:0)
+   const lift=Math.max(0,Math.sin(q))*3.8,reach=-Math.cos(q)*4.2
+   const hip=root,knee=root+reach*.42+(rear?-1.2:1.2),ankle=root+reach
+   const fill=near?coat:dark
+   line(fill,near?3.5:3,hip,-15,knee,-8-lift*.45)
+   line(fill,near?2.7:2.3,knee,-8-lift*.45,ankle,-1-lift)
+   oval(knee,-8-lift*.45,1.8,2.1,fill)
+   oval(ankle+1,-.8-lift,2.6,1.25,dark)
+   line(near?light:'#a77b51',.65,hip,-14,knee,-8-lift*.45,ankle,-1-lift)
+  }
+  // Deep barrel, shoulder and two distinct humps.
+  oval(-1,-17,15,8.2,coat,directionAngle())
+  shape('M-14 -19 Q-13 -30 -6 -31 Q0 -31 1 -20 Q4 -31 10 -29 Q16 -26 12 -17Z',coat,dark,.7)
+  path('#f1d0a0',-12,-21,-7,-28,-3,-25,-1,-18)
+  path('#f1d0a0',2,-20,7,-27,11,-24,12,-17)
+  // Long rising neck, narrow muzzle, ears and calm eye.
+  shape('M7 -20 Q12 -22 13 -30 Q14 -37 19 -39 L23 -37 Q18 -33 20 -27 Q23 -21 19 -15 L13 -12Z',coat,dark,.75)
+  oval(20,-39,4.1,2.8,coat,-.22)
+  path(dark,19,-41,21,-46,23,-42)
+  path(coat,16,-41,15,-46,19,-43)
+  oval(24,-38,3.4,2.1,light,-.12)
+  circle(21,-40,1.05,'#33251f');circle(21.3,-40.3,.34,white)
+  line(dark,.65,25,-37,27,-36)
+  // Short mane, tail tuft, coat texture and warm highlights.
+  for(let j=0;j<7;j++)line('#785137',.8,11-j*.55,-24-j*1.8,13-j*.6,-25-j*1.8)
+  line(dark,1.4,-14,-17,-20,-12,-22,-16)
+  oval(-22,-16,2.1,1.3,dark,.5)
+  for(let j=0;j<13;j++){
+   const px=-12+(j%7)*3.3,py=-18+Math.floor(j/7)*3.1
+   line(j%2?light+'88':'#6e4932aa',.55,px,py,px+1.1,py-1)
+  }
+  line('#f7dfb6aa',.8,-10,-22,-3,-24,5,-21)
+  oval(2,-10,9,1.5,'#f7d5a277')
+ },dir)
+}
+function directionAngle(){return -.04}
 function marine(name,x,y,s=1,dir=1){
  sight(name,x,y,s,()=>{
   if(name==='Seal'||name==='Sea lion'){
@@ -3097,6 +3143,7 @@ function localLife(){
    })
   }
   break
+ case 5:camel(W*(.72+.065*Math.sin(t*.19)),H*.91,s*1.35,Math.cos(t*.19)>=0?1:-1);break
  case 8:marine('Sky ray',travel(14,.72),H*.565+16*Math.sin(t*1.5),1.2*s);break
  case 10:
   templeElephant(s)
@@ -3156,7 +3203,7 @@ function dinosaur(name,x,y,s,dir){
   const phase=t*(rex?5:2.7),height=long?23:rex?17:14
   oval(0,0,21,2,'#17152660')
   function foot(a,lag,near){
-   const q=phase+lag,lift=Math.max(0,Math.sin(q))*4,reach=Math.cos(q)*5
+   const q=phase+lag,lift=Math.max(0,Math.sin(q))*4,reach=-Math.cos(q)*5
    const b=-height+2,k=a+(rex?5:1)+reach*.4,z=a+reach
    line(near?skin:shadow,7,a,b,k,b*.55-lift)
    line(near?skin:shadow,4.6,k,b*.55-lift,z-1,-4-lift,z,-2-lift)
