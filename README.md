@@ -31,6 +31,10 @@ Aircraft have more varied flight behavior: some make evasive moves, special-mark
 
 Events are selected for each round, so the sequence changes between plays. Existing landscape-specific rare events continue to appear as well.
 
+## Visual world pass
+
+Wildlife sprites now have additional feather, coat, scale, and highlight detailing. Landmark environments have been expanded with a pressurised Moon Base habitat complex, a more developed Spaceport launch gantry and vehicle area, a detailed radio-telescope array at the Radar Observatory, and a layered Pirate Cove island chain with clearer depth and shoreline perspective.
+
 ## Missions and scoring
 
 Each round includes a tag-count mission. Complete it to earn a **1,000-point bonus**. Consecutive hits build a multiplier up to 4×, and golden aircraft are worth extra points. End-of-round grades reflect accuracy.
