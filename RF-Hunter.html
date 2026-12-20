@@ -29,19 +29,6 @@ canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
 #info{background:#141436f5;border:3px solid #8e86d0;border-radius:8px;padding:1em 2em;margin-bottom:18px;text-align:center;box-shadow:0 5px #191632;font-size:clamp(14px,1.35vw,23px);line-height:1.6}
 #info b{font-size:1.6em;color:var(--yellow)}#info:empty,[hidden]{display:none!important}
 #combo{position:absolute;top:4%;left:3%;font-size:clamp(16px,1.8vw,26px);color:var(--yellow);text-shadow:2px 2px #22163b;pointer-events:none}
-#mission{position:absolute;top:4%;right:2.5%;min-width:190px;padding:8px 12px;background:#10142bdc;border:2px solid #5d9ba5;border-radius:6px;text-align:right;pointer-events:none;text-shadow:1px 2px #111}
-#missionLabel{display:block;color:#b9dce8;font-size:11px;letter-spacing:1px}#missionCount{display:block;color:var(--yellow);font-size:20px;margin-top:3px}
-#eventBanner{position:absolute;top:15%;left:50%;transform:translate(-50%,-8px);min-width:min(78vw,380px);padding:10px 16px;background:linear-gradient(110deg,#111a39ee,#24305aee);border:2px solid #78eaff;border-radius:7px;box-shadow:0 0 22px #51e5ff55,0 4px #080b20;color:#fff;text-align:center;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;text-shadow:0 2px #10132d;z-index:3}
-#eventBanner.active{opacity:1;transform:translate(-50%,0)}#eventTitle{display:block;color:#ffdf62;font-size:clamp(13px,1.35vw,18px);letter-spacing:1.5px}#eventDetail{display:block;color:#d9f5ff;font-size:11px;margin-top:4px;letter-spacing:.5px}
-#mission{backdrop-filter:blur(6px);box-shadow:0 4px 18px #05091b77}#combo{filter:drop-shadow(0 0 8px #ffc93a66)}
-#start{transition:filter .16s,transform .16s,box-shadow .16s}#start:hover{filter:brightness(1.12) saturate(1.1);transform:translateY(-2px);box-shadow:inset 0 4px #fff6ae,inset 0 -6px #f59432,0 7px #22163b,0 12px #21123144}
-#progress{box-shadow:0 0 12px #60f5ff;transition:transform .08s linear}header{box-shadow:0 4px 22px #06071b66}footer{box-shadow:0 -4px 22px #06071b55}
-@media(max-width:620px){#eventBanner{top:13%;padding:7px 10px}#eventDetail{font-size:10px}}
-#gameOptions{display:flex;flex-direction:column;gap:8px;align-items:center;margin:0 0 14px;pointer-events:auto}
-.optionRow{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.optionRow button{padding:7px 11px;font-size:12px;letter-spacing:.5px;border:1px solid #686a9d;background:#1a1b3e;box-shadow:0 2px #08091d}
-.optionRow button[aria-pressed=true]{color:#17132a;background:linear-gradient(#fff08c,#ffd34a);border-color:#fff1a0;box-shadow:0 2px #a85d2a;font-weight:900}
-.optionCaption{font-size:10px;letter-spacing:2px;color:#aaaed4;margin-right:3px;align-self:center}
-@media(max-width:620px){#mission{top:2%;right:2%;min-width:0;padding:5px 7px}#missionLabel{font-size:9px}#missionCount{font-size:16px}.optionRow button{padding:6px 8px;font-size:10px}#gameOptions{gap:5px;margin-bottom:9px}}
 footer{height:clamp(52px,7.6vh,72px);background:#10112c;border-top:2px solid #353663;justify-content:center;gap:4vw;color:#cccced;font-size:14px;letter-spacing:1px}
 footer span{gap:5px}kbd{padding:4px 8px;border:1px solid #616291;box-shadow:0 2px #454775;border-radius:4px;color:white;background:#252649;font:bold 14px monospace}
 kbd:last-child{margin-right:6px}.mobile{display:none}
@@ -88,16 +75,10 @@ kbd:last-child{margin-right:6px}.mobile{display:none}
 <main>
 <canvas id="sky" aria-label="RF Hunter aircraft tagging game"></canvas>
 <div id="progress" hidden></div><div id="combo"></div>
-<div id="mission" hidden><span id="missionLabel">MISSION</span><strong id="missionCount">0/0</strong></div>
-<div id="eventBanner" aria-live="polite"><strong id="eventTitle"></strong><span id="eventDetail"></span></div>
 <div id="panel">
 <canvas id="logo" width="400" height="75" aria-label="RF Hunter"></canvas>
-<div id="hint">Tag as many aircraft as you can in 60 seconds.</div>
+<div id="hint">Tag as many aircraft as you can in the classic 60-second round.</div>
 <div id="info" aria-live="polite"></div>
-<div id="gameOptions" aria-label="Game settings">
- <div class="optionRow"><span class="optionCaption">MODE</span><button type="button" data-mode="sprint" aria-pressed="false">SPRINT · 30s</button><button type="button" data-mode="classic" aria-pressed="true">CLASSIC · 60s</button><button type="button" data-mode="endurance" aria-pressed="false">ENDURANCE · 90s</button></div>
- <div class="optionRow"><span class="optionCaption">SKILL</span><button type="button" data-difficulty="calm" aria-pressed="false">ROOKIE</button><button type="button" data-difficulty="standard" aria-pressed="true">PILOT</button><button type="button" data-difficulty="ace" aria-pressed="false">ACE</button></div>
-</div>
 <button id="start">START GAME</button>
 </div>
 <div id="selector" role="group" aria-label="Background">
@@ -393,12 +374,6 @@ function plane(p){
    c.restore()
   }
  }
- if(p.special){
-  glow(0,-19,19,'#ffdc5866');circle(0,-19,5,gold,ink,.8)
-  line(white,1.1,-2,-19,0,-22,2,-19,0,-16,-2,-19)
- }
- if(p.evasive){circle(-5,-11,2,cyan);circle(7,-11,2,cyan)}
- if(p.formation){line('#d7f8ff88',1,-42,0,-52,-2,-62,0)}
  if((t+i*.16)%1.35<.12){glow(-21,14,4,'#fffce9aa');circle(-21,14,1,white)}
  c.restore()
  if(p.tag){
@@ -1053,7 +1028,7 @@ const atlas=[
  ['Haunted Valley','Ground fog','Thunderstorm','Gusts'],
  ['Amazon Rainforest','River mist','Downpour','Leaf breeze'],
  ['Ocean Research','Sea spray','Squall','Marine fog'],
- ['Radio Observatory','Starfall','Night haze','Dry wind']
+ null // Observatory removed
 ].map(entry=>entry&&({name:entry[0],conditions:entry.slice(1)}))
 // Sky palettes and common scenery. Landmarks use a local horizon as their origin.
 const horizons=[
@@ -1170,6 +1145,295 @@ function iceShelf(){
 function riverSection(f){
  return {x:W*(.48+.135*Math.sin(f*8)),y:H*(.75+.25*f),w:W*(.04+.16*f)}
 }
+const portPal={ink:'#1b2133',white:'#f6f6f0',shade:'#c4cbd6',dark:'#7d8799',red:'#d8442f',orange:'#ef7a2d',steel:'#8a95a6',concrete:'#c9c6ba',glass:'#9fdcf5'}
+
+function rocketBody(s,boosters=true,flame=0){
+ const P=portPal
+ if(flame>0){
+  const f=flame*(1+.12*Math.sin(t*40))
+  glow(0,8,30*f,'#ffb648cc')
+  for(const x of boosters?[-9,0,9]:[0]){
+   path('#ff6b2c',x-3.4,1,x+3.4,1,x,22*f+Math.sin(t*37+x)*3)
+   path('#fff4c2',x-2,1,x+2,1,x,13*f)
+  }
+ }
+ if(boosters)for(const d of [-1,1]){
+  const x=d*9
+  rect(x-3,-46,6,45,gradient(-46,45,P.white,P.shade))
+  rect(x+(d>0?1:-3),-46,2,45,'#00000014')
+  path(P.white,x-3,-46,x,-53,x+3,-46)
+  rect(x-3,-8,6,2,P.ink);rect(x-3,-30,6,1.2,P.red)
+  path(P.dark,x-2.4,-1,x+2.4,-1,x+3.2,2,x-3.2,2)
+  line(P.steel,.6,x-d*3,-40,x-d*5,-38)
+ }
+ // Core stage.
+ rect(-5,-78,10,77,gradient(-78,77,P.white,'#e3e6ea'))
+ rect(1.5,-78,3.5,77,'#9aa4b51f')
+ rect(-5,-60,10,2,P.ink);rect(-5,-22,10,1.4,P.red)
+ for(let y=-74;y<-4;y+=8)rect(-5,y,10,.5,'#00000012')
+ path(P.dark,-4,-1,4,-1,5.4,3,-5.4,3)
+ // Grid fins near the top of the core.
+ for(const d of [-1,1]){rect(d*5+(d>0?0:-2.4),-58,2.4,3,P.ink);rect(d*5+(d>0?.4:-2),-57.6,1.6,2.2,P.steel)}
+ // Upper stage and ogive fairing.
+ rect(-4.6,-95,9.2,17,gradient(-95,17,P.white,P.shade))
+ rect(-4.6,-81,9.2,1.6,P.ink)
+ shape('M-5.4 -95 L-5.4 -101 Q-5 -112 0 -118 Q5 -112 5.4 -101 L5.4 -95Z',gradient(-118,23,'#ffffff','#dfe3e8'),P.ink,.6)
+ line('#ffffffaa',.8,-3.2,-100,-2.6,-110)
+ rect(-5.4,-97,10.8,1,P.ink)
+ // Mission emblem: a small orbit swoosh.
+ c.beginPath();c.ellipse(0,-42,2.6,1.2,-.3,0,tau);c.strokeStyle='#2b5fa8';c.lineWidth=.7;c.stroke()
+ circle(0,-42,1,'#2b5fa8')
+}
+
+function launchTower(s){
+ const P=portPal
+ // Lattice tower in launch orange with white bracing and levels.
+ const x0=-30,w=13,top=-132
+ rect(x0,top,w,-top,'#00000000')
+ for(const xx of [x0,x0+w])line(P.red,1.8,xx,0,xx,top)
+ for(let y=0;y>top;y-=10){
+  line(P.orange,.8,x0,y,x0+w,y-10);line(P.orange,.8,x0+w,y,x0,y-10)
+  rect(x0-1,y-1,w+2,1.4,'#7b2b20')
+  if((y/10)%3===0)rect(x0+w,y-2,4,1.2,P.steel)
+ }
+ rect(x0-3,top-4,w+6,4,'#7b2b20');rect(x0-3,top-4,w+6,1,'#ffb07a')
+ // Hammerhead crane and lightning rod.
+ line(P.ink,1.4,x0+w/2,top-4,x0+w/2,top-22)
+ line(P.steel,1,x0-6,top-12,x0+w+10,top-12)
+ line(P.steel,.5,x0+w+8,top-12,x0+w+8,top-6)
+ // Elevator cab and fuel lines.
+ rect(x0+3,-70,6,7,P.white);rect(x0+4,-69,4,3,P.glass)
+ line('#c9d1dc',1.2,x0+w,-22,x0+w+8,-22,x0+w+8,-4)
+ line('#c9d1dc',1.2,x0+w,-48,x0+w+5,-48,x0+w+5,-30)
+}
+
+function spaceport(s){
+ const P=portPal,gy=H*.835,px=W*.31
+ // Coastal grass, then the concrete apron.
+ rect(0,H*.8,W,H*.2,gradient(H*.8,H*.2,'#6f9a6a','#4c7a55','#355c47'))
+ tufts(.8,.83,260,['#4c7d54','#7fae6c','#365e45'],4)
+ // Low dunes and scrub along the shoreline behind the pads.
+ c.beginPath();c.moveTo(0,H*.81)
+ for(let x=0;x<=W;x+=4)c.lineTo(x,H*.797-2.5*Math.sin(x*.021)-1.5*Math.sin(x*.067))
+ c.lineTo(W,H*.81);c.fillStyle='#e9ddb0';c.fill()
+ for(let j=0;j<160;j++){const x=noise()*W;oval(x,H*.802-2*Math.sin(x*.021),2+noise()*3,1.4,noise()<.5?'#6f9a5f':'#8fb37a')}
+ // Pad hardstand and flame trench.
+ at(px,gy,s,()=>{
+  path('#8d8a7f',-70,6,70,6,58,-1,-58,-1)
+  path(P.concrete,-62,-1,62,-1,54,-6,-54,-6)
+  rect(-54,-7,108,1.2,'#e7e3d6')
+  path('#2a2a33',-14,-1,14,-1,10,6,-10,6)
+  path('#4a4a55',-8,-1,8,-1,6,4,-6,4)
+  for(let j=-50;j<=50;j+=10)rect(j-2,-5,4,1,'#f1c54a')
+  // Mobile launcher deck under the rocket.
+  rect(-17,-12,34,6,'#5a6270');rect(-17,-12,34,1.2,'#9aa3b1')
+  for(const d of [-1,1])rect(d*14-2,-6,4,5,'#3f4552')
+ })
+ // Lightning-protection masts with catenary wires.
+ at(px,gy-6*s,s,()=>{
+  for(const x of [-62,58]){line(P.steel,1.4,x,0,x,-146);line(P.ink,.6,x-1,-146,x+1,-150)}
+  c.beginPath();c.moveTo(-62,-146);c.quadraticCurveTo(-30,-110,-23,-150);c.moveTo(58,-146);c.quadraticCurveTo(10,-112,-23,-150)
+  c.strokeStyle='#33405588';c.lineWidth=.5;c.stroke()
+ })
+ at(px,gy-12*s,s,()=>launchTower(s))
+ // Parked launch vehicle: detailed core stage and strap-on boosters.
+ at(px,gy-12*s,s,()=>rocketBody(s,true,0))
+ // Water deluge tower: a white sphere on a trussed stand.
+ at(px+86*s,gy,s,()=>{
+  oval(6,0,12,1.6,'#24323a55')
+  for(const d of [-1,1])line(P.steel,1.3,d*5,0,d*3,-26)
+  for(let y=-4;y>-24;y-=6)line(P.steel,.6,-5,y,5,y-6)
+  circle(0,-33,9,gradient(-42,18,'#ffffff','#dde2e8','#98a2b2'))
+  rect(-9,-33.5,18,1.6,'#2b5fa8');oval(-3,-37,3,1.6,'#ffffffcc',-.4)
+ })
+ // Crawlerway from the left edge to the pad (gravel strips).
+ for(let x=0;x<px-60*s;x+=1){rect(x,gy+4*s,1,3*s,noise()<.5?'#bdb7a6':'#a39d8c');rect(x,gy+9*s,1,3*s,noise()<.5?'#bdb7a6':'#a39d8c')}
+ // Control centre with a small comms dish and the launch board.
+ at(W*.64,H*.815,s,()=>{
+  oval(14,1,30,2,'#24323a55')
+  rect(-20,-15,40,15,'#e8e6dc');rect(-20,-15,10,15,'#c9c7bd')
+  rect(-22,-17,44,2.4,'#59606e')
+  for(let x=-17;x<18;x+=5){rect(x,-12,3.4,4,'#2e4a66');rect(x+.4,-11.6,2.6,1.4,P.glass)}
+  for(let x=-17;x<18;x+=5)rect(x,-6,3.4,3,'#2e4a66')
+  rect(-3,-6,6,6,'#4a5564')
+  line(P.steel,1,14,-17,14,-27);c.save();c.translate(14,-28);c.rotate(-.5)
+  shape('M-6 -1 Q0 5 6 -1 Q0 1 -6 -1Z',P.white,P.ink,.5);c.restore()
+ })
+ // Vehicle assembly building, tall and pale with striped bay doors.
+ at(W*.875,H*.818,s,()=>{
+  oval(24,1,42,3,'#24323a55')
+  rect(-30,-82,60,82,gradient(-82,82,'#f1f0ea','#d4d6d2'))
+  rect(-30,-82,13,82,'#c3c6c4');rect(20,-82,10,82,'#e3e3dd')
+  rect(-32,-85,64,3,'#8f96a2')
+  for(const x of [-14,2]){
+   rect(x,-74,12,74,'#9aa4b2')
+   for(let y=-72;y<0;y+=4)rect(x,y,12,.6,'#7b8696')
+  }
+  for(let y=-78;y<-4;y+=8)rect(16,y,10,1,'#b9bdc0')
+  // Generic emblem and stripe.
+  circle(-23,-66,4.6,'#2b5fa8');c.beginPath();c.ellipse(-23,-66,6.5,2,-.35,0,tau);c.strokeStyle=P.red;c.lineWidth=1;c.stroke()
+  for(let k=0;k<5;k++)rect(17,-76+k*1.8,11,.9,k%2?P.white:P.red)
+  rect(17,-76,4,4.5,'#2b5fa8')
+ })
+ // Fuel farm: spherical LOX and RP-1 tanks.
+ for(const [z,r,col] of [[.53,8,'#f5f6f2'],[.575,6.4,'#efe9dc']])at(W*z,H*.81,s,()=>{
+  oval(r,0,r*1.4,1.4,'#24323a55')
+  for(const d of [-1,1])line(P.steel,1.2,d*r*.7,0,d*r*.5,-r)
+  circle(0,-r*1.65,r,gradient(-r*2.65,r*2,'#ffffff',col,'#97a0ad'))
+  oval(-r*.35,-r*2,r*.3,r*.18,'#ffffffcc')
+ })
+ // Runway apron, centre-line markings, edge lights and the perimeter fence.
+ rect(0,H*.9,W,H*.035,gradient(H*.9,H*.035,'#5c6168','#494d55'))
+ for(let x=0;x<W;x+=18)rect(x,H*.915,9,1,'#f3f1e4')
+ rect(0,H*.9,W,.8,'#d9d6c6')
+ for(let x=6;x<W;x+=24){rect(x,H*.897,1,2,P.ink)}
+ for(let x=0;x<W;x+=10){
+  const y=H*.94
+  line('#273944',1,x,y,x,y+10)
+  line('#c6cccf88',.6,x,y,x+10,y+10,x+10,y,x,y+10)
+ }
+ line('#aebcc1',.9,0,H*.94,W,H*.94)
+ tufts(.95,1,240,['#4c7d54','#6ea063','#365e45'],4)
+}
+// Smoke puffs: deterministic billows that grow and drift from a source.
+
+function hexRGB(h){h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}
+
+function mix(a,b,q){
+ const p=hexRGB(a),r=hexRGB(b)
+ return '#'+p.map((v,i)=>Math.round(v+(r[i]-v)*q).toString(16).padStart(2,'0')).join('')
+}
+// Smooth bumpy profile made of gaussian humps, tapered to zero at both ends.
+
+function humps(u,list){
+ let v=0
+ for(const [x,w,h] of list)v=Math.max(v,h*Math.exp(-(((u-x)/w)**2)))
+ const edge=Math.min(1,u/.12,(1-u)/.12)
+ return v*Math.max(0,edge)**.6
+}
+// Small distant palm: curved trunk and a starburst of drooping fronds.
+
+function farPalm(a,b,h,dir,trunk,leaf,lit){
+ const bend=h*.28*dir
+ c.beginPath();c.moveTo(a,b);c.quadraticCurveTo(a+bend*.2,b-h*.55,a+bend,b-h)
+ c.strokeStyle=trunk;c.lineWidth=Math.max(.7,h*.07);c.lineCap='round';c.stroke()
+ const x=a+bend,y=b-h
+ for(let j=0;j<7;j++){
+  const ang=-Math.PI*(.06+.88*j/6),len=h*(.42+.12*Math.sin(j*2.3))
+  const ex=x+Math.cos(ang)*len,ey=y-Math.sin(ang)*len*.55+len*.42
+  c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(ang)*len*.6,y-Math.sin(ang)*len*.75-len*.12,ex,ey)
+  c.strokeStyle=j%2?leaf:lit;c.lineWidth=Math.max(.8,h*.085);c.stroke()
+ }
+ circle(x,y,Math.max(.6,h*.05),trunk)
+}
+// Islands are painted before the sea; their surf and reflections after it.
+let coveIslands=[]
+
+function farIslands(s){
+ const sea=H*.706,mist='#bfe6e6'
+ coveIslands=[
+  // centre, width, height, humps, distance (0 near, 1 far), palms, extras
+  {z:.535,w:.1,h:.11,hump:[[.44,.18,1],[.64,.14,.7],[.26,.16,.45]],far:.78,palms:0},
+  {z:.405,w:.235,h:.105,hump:[[.36,.13,1],[.55,.1,.8],[.7,.14,.5],[.2,.12,.42]],far:.36,palms:9},
+  {z:.675,w:.14,h:.052,hump:[[.45,.2,1],[.7,.12,.7]],far:.46,palms:6,tower:true},
+  {z:.765,w:.03,h:.06,hump:[[.5,.24,1]],far:.3,palms:0,stack:true}
+ ]
+ for(const isl of coveIslands){
+  const w=Math.min(W*isl.w,H*isl.w*1.9),h=H*isl.h,a=W*isl.z-w/2,q=isl.far
+  isl.a=a;isl.wpx=w
+  const tint=f=>mix(f,mist,q)
+  const top=u=>sea-h*humps(u,isl.hump)
+  const N=Math.max(24,Math.round(w/2))
+  // Back body: shaded jungle slope.
+  c.beginPath();c.moveTo(a,sea)
+  for(let i=0;i<=N;i++)c.lineTo(a+w*i/N,top(i/N))
+  c.lineTo(a+w,sea);c.closePath()
+  c.fillStyle=gradient(sea-h,h,tint(isl.stack?'#6f7a72':'#3f8f6b'),tint(isl.stack?'#3e4a4c':'#1f5a52'));c.fill()
+  if(isl.stack){
+   // Weathered sea stack with a wave-cut arch.
+   for(let j=0;j<6;j++)line(tint('#2f3a3f'),.8,a+w*(.25+j*.1),top(.25+j*.1)+3,a+w*(.22+j*.1),sea)
+   c.beginPath();c.moveTo(a+w*.36,sea);c.lineTo(a+w*.38,sea-h*.3);c.quadraticCurveTo(a+w*.5,sea-h*.48,a+w*.62,sea-h*.3);c.lineTo(a+w*.64,sea)
+   c.fillStyle=tint('#b9e4e2');c.fill()
+   line(tint('#d5e2da'),1,a+w*.3,top(.3)+1,a+w*.5,top(.5))
+   for(let j=0;j<5;j++)oval(a+w*(.3+j*.1),top(.3+j*.1)+1,2,1.2,tint('#4d8b5f'))
+   continue
+  }
+  // Sunlit faces on the left of each hump, shadow on the right.
+  for(let i=0;i<N;i++){
+   const u=i/N,y0=top(u),y1=top(u+1/N)
+   const slope=(y1-y0)
+   if(slope<0)rect(a+w*u,y0,w/N+.6,(sea-y0)*.55,tint('#5fae74')+'66')
+   else rect(a+w*u,y0,w/N+.6,(sea-y0)*.8,tint('#123f43')+'44')
+  }
+  if(q>.6){
+   // Distant peak: soft gullies instead of individual trees.
+   for(let j=0;j<14;j++){
+    const u=.15+.7*j/13,y=top(u)
+    line(tint(j%2?'#2a6f61':'#6fb79a')+'88',1,a+w*u,y+2,a+w*(u+(u-.45)*.25),sea)
+   }
+   rect(a,sea-2,w,2,tint('#f6dea0'))
+   continue
+  }
+  // Bumpy rainforest canopy along the ridge line and down the slopes.
+  const blobs=Math.round(w*1.6)
+  for(let j=0;j<blobs;j++){
+   const u=.04+noise()*.92,y=top(u),d=noise()
+   const r=(1.3+noise()*2.2)*(1-q*.45)*Math.max(.7,s)
+   const b=y+d*(sea-y)*.7
+   circle(a+w*u,b,r,tint(d<.25?'#4ea06a':d<.6?'#2f7a5c':'#246553'))
+   circle(a+w*u-r*.35,b-r*.35,r*.45,tint('#7cc583')+'aa')
+  }
+  // Pale sand beach and a darker wet line where it meets the water.
+  const b0=.08,b1=.93
+  c.beginPath();c.moveTo(a+w*b0,sea)
+  for(let i=0;i<=20;i++){const u=b0+(b1-b0)*i/20;c.lineTo(a+w*u,sea-1.4-1.6*Math.sin(Math.PI*i/20)-.6*Math.sin(i*1.7))}
+  c.lineTo(a+w*b1,sea);c.closePath();c.fillStyle=tint('#f6deA0'.toLowerCase());c.fill()
+  // Rocks at the points.
+  for(const u of [.06,.95]){
+   path(tint('#3b4a4b'),a+w*u-4,sea,a+w*u-2,sea-3,a+w*u+1,sea-4,a+w*u+4,sea)
+   line(tint('#b9c7bd'),.6,a+w*u-2,sea-3,a+w*u+1,sea-4)
+  }
+  // Palms lean out over the beach, taller near the middle of the shore.
+  for(let j=0;j<isl.palms;j++){
+   const u=.12+.76*(j+.5)/isl.palms+(noise()-.5)*.06
+   const ph=(10+noise()*9)*(1-q*.4)*Math.max(.75,s)*(isl.z<.5?1.15:.95)
+   farPalm(a+w*u,sea-1.5-noise()*1.5,ph,u<.5?-1:1,tint('#5c4436'),tint('#1f6b4b'),tint('#58a65f'))
+  }
+  if(isl.tower){
+   // Crumbling stone lookout with a tattered flag.
+   const x=a+w*.66,y=top(.66)+2
+   path(tint('#a89a86'),x-4,y+2,x-3,y-15,x+3,y-15,x+4,y+2)
+   rect(x-3.6,y-17,7.2,2.4,tint('#c9bba3'))
+   for(const d of [-3,-.6,1.8])rect(x+d,y-19,1.4,2.4,tint('#c9bba3'))
+   rect(x-3,y-15,2,17,tint('#7c6f61')+'99')
+   rect(x-.6,y-11,1.4,2.6,tint('#2b2a33'))
+   line(tint('#3c2c2a'),.7,x+1,y-19,x+1,y-27)
+   path(tint('#2b2a33'),x+1,y-27,x+7,y-26,x+5,y-24.5,x+7,y-23,x+1,y-23.5)
+  }
+ }
+ haze(.703,5,'#e8fbf0aa')
+}
+
+function islandSurf(){
+ const sea=H*.706
+ for(const isl of coveIslands){
+  if(!isl.wpx)continue
+  const a=isl.a,w=isl.wpx,q=isl.far
+  // Soft mirrored shadow, then broken foam at the waterline.
+  c.save();c.globalAlpha=.32-q*.18
+  rect(a+w*.06,sea,w*.88,3+isl.h*H*.08,gradient(sea,4+isl.h*H*.08,'#0d4c56','#0d4c5600'))
+  c.restore()
+  for(let x=a+w*.05;x<a+w*.95;x+=2+noise()*3){
+   const len=1+noise()*5
+   rect(x,sea+.4+noise()*1.3,len,.7,noise()<.6?'#f2fffbcc':'#bff2f088')
+  }
+ }
+}
+
+// ---------------------------------------------------------------- Moon Base
+// Low sun from the upper left: lit faces lean warm white, shadows fall to the right.
+const moonPal={lit:'#c9c7cc',mid:'#8e8c98',low:'#64626f',dark:'#2a2938',hull:'#eef1f6',hull2:'#c3cad6',hullD:'#7f889c',foil:'#e3a93c',foilD:'#9a6420',glass:'#ffd98a',cyan:'#86f4ff',line:'#1b2133'}
+
 function atlasTerrain(){
  const original=c
  landscapeCanvas();stars=[];ripples=[];lights=[]
@@ -1329,17 +1593,7 @@ function atlasTerrain(){
    glow(0,-76,8,'#fa6344ac')
   })
   break
- case 17:
-  trees(.814,25,['#325d6f','#44847c','#283d5b','#235367']);ground(.815,'#79999a','#293d55')
-  at(W*.31,H*.834,s,()=>{
-   for(let i=0;i<7;i++){
-    rect(-14,-16*i-14,19,14,i%2?'#db603a':'#ede7ca')
-    line('#453749',2,-14,-16*i,5,-16*i-14,-14,-16*i-14,5,-16*i)
-    if(i%2===0)rect(6,-16*i-3,16,4,'#3e434e')
-   }
-   rect(-30,0,88,5,ink)
-  })
-  cottage(W*.75,H*.811,2.3,'#476778');break
+ case 17:spaceport(s);break
  case 20:
   ridge(.58,.125,12,2,'#7ca9cf','#f3ffff');water(.694,'#257ba9','#153f72');iceShelf()
   ground(.875,'#e7feff','#91b8df')
@@ -1452,9 +1706,7 @@ function atlasTerrain(){
    for(let j=0;j<7;j++)line('#513339',1.7,27+j,-40-j*9,42-j,-49-j*9)
    rect(-24,-78,6,20,'#cc4531');glow(34,-105,6,'#ff2929ba')
   });break
- case 25:
-  ridge(.668,.091,14,3,'#38366d','#77579c');ridge(.77,.075,9,2,'#272047','#474577')
-  ground(.824,'#312d59','#100e27');cottage(W*.86,H*.864,1.37,'#645685');break
+ 
  }
  landscapeDetails(s)
  atlasFront(s)
@@ -1694,10 +1946,13 @@ function atlasBack(s){
   }
   range(.7,.09,.55,'#4c516a','#6b7088','#a9aec0',2)
   break
- case 17: // Spaceport: sea horizon and coastal hills
-  rect(0,H*.745,W,H*.07,gradient(H*.745,H*.07,'#5aa3c7','#3b7fa5'))
-  sparkleWater(.75,.81,300,['#d8f6ff88','#9bd6ef66'])
-  range(.755,.07,.5,'#4e8a8a','#6aa39a',null,2)
+ case 17: // Spaceport: open sea behind the pads and a far headland
+  rect(0,H*.745,W,H*.07,gradient(H*.745,H*.07,'#7cc0d8','#3b86ad'))
+  sparkleWater(.75,.81,360,['#effcff99','#9bd6ef66'])
+  path('#7fa7a6',0,H*.746,0,H*.72,W*.04,H*.712,W*.1,H*.722,W*.17,H*.738,W*.22,H*.746)
+  path('#93b8b2',0,H*.746,0,H*.728,W*.05,H*.722,W*.12,H*.736,W*.16,H*.746)
+  rect(W*.09,H*.7,2,H*.022,'#f4efe2');rect(W*.09,H*.7,2,2,'#d8442f')
+  haze(.745,6,'#fff8da88')
   break
  case 20: // Antarctica: towering glacier cliffs and tabular bergs
   range(.6,.23,.55,'#8bb4d6','#c9e7f8','#ffffff',3)
@@ -1707,33 +1962,8 @@ function atlasBack(s){
    rect(a,b-7,w,7,'#f3fdff');rect(a,b-2,w,2,'#9ccbe2');rect(a,b-7,w,1,white)
   }
   break
- case 21: // Pirate Cove: layered island chain with coherent perspective
-  // Furthest islands are low and hazy; nearer islands gain sharper cliffs,
-  // beaches, vegetation and distinct silhouettes.
-  path('#416f78',0,H*.706,W*.12,H*.672,W*.2,H*.684,W*.29,H*.711,W*.36,H*.716)
-  path('#3b7276',W*.43,H*.713,W*.49,H*.676,W*.57,H*.681,W*.65,H*.709,W*.72,H*.714)
-  path('#376b73',W*.73,H*.716,W*.79,H*.692,W*.86,H*.698,W*.94,H*.722,W,H*.718)
-  for(const [z,w,h] of [[.14,.18,.045],[.53,.19,.052],[.84,.16,.038]]){
-   const left=W*(z-w/2),right=W*(z+w/2),top=H*(.69-h)
-   path('#315c68',left,H*.713,left+W*w*.18,top+H*.014,left+W*w*.39,top,left+W*w*.56,top+H*.012,left+W*w*.78,top+H*.02,right,H*.716)
-   path('#68968a',left+W*w*.2,top+H*.014,left+W*w*.39,top,left+W*w*.56,top+H*.012,left+W*w*.73,top+H*.025)
-   line('#9ac0a2',1,left+W*w*.2,top+H*.014,left+W*w*.39,top,left+W*w*.56,top+H*.012)
-  }
-  for(const [z,w,peak] of [[.36,.16,.635],[.64,.115,.657],[.91,.085,.674]]){
-   const left=W*(z-w/2),right=W*(z+w/2),base=H*(.735+z*.006),top=H*peak
-   path('#214d4d',left,base,left+W*w*.12,top+H*.045,left+W*w*.32,top,left+W*w*.51,top+H*.018,left+W*w*.75,top+H*.04,right,base)
-   path('#4d8b78',left+W*w*.1,base-1,left+W*w*.32,top+H*.006,left+W*w*.51,top+H*.025,left+W*w*.76,top+H*.045,right,base)
-   path('#c3b27a',left+W*w*.12,base-1,left+W*w*.27,base+2,left+W*w*.66,base+2,right-W*w*.1,base)
-   for(let j=0;j<3;j++){const px=left+W*w*(.24+j*.24),py=top+H*(.018+Math.abs(j-1)*.008);palm(px,py,Math.min(H*(.043+z*.012),W*w*.34),j%2?-1:1,'#245c43')}
-   for(let j=0;j<12;j++){const px=left+W*w*(.12+noise()*.76),py=top+H*(.035+noise()*.035);oval(px,py,2.5+noise()*2,1.3,'#286247')}
-   for(let j=0;j<7;j++){const px=left+W*w*(.18+j*.1);line('#173e47',.65,px,top+H*.035,px-W*w*.025,base-2);line('#91b9a0',.55,px+2,top+H*.045,px+W*w*.015,base-3)}
-  }
-  for(const [z,scale] of [[.08,.5],[.49,.42],[.76,.56],[.98,.38]]){
-   const px=W*z,py=H*.738
-   path('#31565c',px-10*scale,py,px-5*scale,py-8*scale,px+2*scale,py-11*scale,px+9*scale,py)
-   path('#7da18e',px-5*scale,py-6*scale,px+2*scale,py-11*scale,px+6*scale,py-2*scale)
-  }
-  for(let j=0;j<32;j++){const yy=H*(.724+j*.0025);line('#b6e5d866',.55,W*(.04+(j%5)*.018),yy,W*(.95-(j%7)*.014),yy+Math.sin(j)*.5)}
+ case 21: // Pirate Cove: layered jungle islands, a ruined lookout and a sea stack
+  farIslands(s)
   break
  case 22: // Haunted Valley: far crags with dead trees and low fog
   range(.68,.13,.6,'#3a2440','#4d2d4e',null,2)
@@ -1757,10 +1987,7 @@ function atlasBack(s){
   path('#5a7f99',W*.68,H*.65,W*.75,H*.62,W*.82,H*.625,W*.9,H*.65)
   path('#6d8fa6',W*.05,H*.65,W*.09,H*.635,W*.15,H*.65)
   break
- case 25: // Observatory: layered desert ranges under the galaxy
-  range(.64,.12,.55,'#4b3f7b','#5d4f8f',null,3)
-  haze(.63,12,'#b48bd833')
-  break
+ 
  }
 }
 function falls2(a,top,bottom){
@@ -1935,28 +2162,6 @@ function atlasFront(s){
   for(let x=0;x<W;x+=6){rect(x,H*.88,.8,6,'#6e7480');}
   line('#8b909a',.6,0,H*.88,W,H*.88);line('#8b909a',.6,0,H*.885,W,H*.885)
   tufts(.91,1,300,['#4c7d54','#6ea063','#365e45'],4)
-  // Full-height launch gantry, cross-bracing and service elevator.
-  at(W*.43,H*.85,s,()=>{
-   rect(-17,-112,7,112,'#596878');rect(12,-112,7,112,'#596878')
-   for(let y=-108;y<0;y+=14){rect(-17,y,36,2,'#c5cbd0');line('#d7a95e',1,-10,y,12,y+14,2);line('#d7a95e',1,12,y,-10,y+14,2);rect(-21,y-2,44,2,'#e2e5e7')}
-   rect(-25,-114,50,5,'#d7dce1');rect(-4,-121,8,8,red);line('#7c8996',1,-2,-121,-2,-145);glow(-2,-145,5,'#ff4d3eaa')
-  })
-  // Detailed launch vehicle, flame trench and marked pad apron.
-  at(W*.30,H*.84,s,()=>{
-   shape('M-7 0 L-7 -72 L-3 -87 L3 -87 L7 -72 L7 0Z','#e9edf0','#667487',.9)
-   rect(-5,-69,10,46,'#c5d4df');rect(-5,-59,10,4,red);oval(0,-65,4,6,'#3d7293');circle(1,-66,1.2,'#c6f7ff')
-   for(let j=-1;j<=1;j++)rect(j*4-1,-4,2,5,'#465160')
-   path('#e4a74d',-5,0,-2,13,0,20,2,13,5,0);glow(0,9,13,'#ffb04c99')
-  })
-  rect(W*.24,H*.842,W*.12,5,'#3d4654')
-  for(let j=0;j<10;j++)rect(W*(.245+j*.012),H*.842,5,2,j%2?'#f4bd55':'#e9e6d9')
-  // Fuel tanks, pipework, telemetry mast and approach lights.
-  at(W*.75,H*.84,s*.72,()=>{
-   for(let j=0;j<3;j++){rect(-23+j*18,-19,13,19,'#aeb8c3');oval(-16+j*18,-19,6.5,2.5,'#e2e7eb');line('#667787',1,-20+j*18,-13,-20+j*18,-3)}
-   line('#d0d8df',1,25,0,25,-56,32,-56,32,0);for(let j=0;j<5;j++)line('#738496',.8,25,-10-j*9,32,-10-j*9)
-   circle(32,-57,2,red);glow(32,-57,5,'#ff5145aa')
-  })
-  for(let j=0;j<18;j++){const xx=W*(.08+j*.047);glow(xx,H*.9,3,'#ffdb83aa');circle(xx,H*.9,1,gold)}
   break
  }
  case 20:{ // Antarctica
@@ -1991,6 +2196,7 @@ function atlasFront(s){
    else oval(a,b,2.5,1.6,'#fbe7d2')
   }
   sparkleWater(.71,.92,400,['#c8fff855','#ffffff44'])
+  islandSurf()
   // Skull rock in the cave mouth
   at(W*.922,H*.818-18*s,s,()=>{for(const d of [-1,1])oval(d*7,-4,4,5,'#0c1d23');path('#0c1d23',-2,4,0,0,2,4)})
   break
@@ -2076,46 +2282,7 @@ function atlasFront(s){
   })
   break
  }
- case 25:{ // Radio Observatory
-  // Rail track, cable runs, control building and a far array of small dishes
-  for(let j=0;j<12;j++)at(W*(.04+j*.085),H*.79,s*.35,()=>{
-   path('#8b8fb3',-15,0,-3,-34,4,-34,16,0);c.translate(0,-34)
-   shape('M-27 -12 Q0 19 27 -12 Q0 -4 -27 -12','#8a96bf',null)
-  })
-  rect(0,H*.875,W,2,'#4a4a6b');rect(0,H*.885,W,2,'#4a4a6b');for(let x=0;x<W;x+=6)rect(x,H*.872,2,16,'#2b2a46')
-  at(W*.42,H*.89,s,()=>{
-   rect(-22,-14,44,14,'#3b3a5e');rect(-22,-16,44,2,'#6b6a95');windows(-22,-12,44,10,['#ffd77d','#8ff2ff'],.6,4)
-   line('#8b8fb3',1,16,-16,16,-28);glow(16,-28,4,'#ff4d4dcc')
-  })
-  for(let j=0;j<60;j++){const a=noise()*W,b=H*(.83+noise()*.16);oval(a,b,2+noise()*4,1+noise()*1.5,noise()<.5?'#2c2a4f':'#3d3366')}
-  // Main steerable dish with a deep segmented reflector and illuminated feed.
-  at(W*.77,H*.855,s*1.22,()=>{
-   oval(0,0,47,4,'#16172d88');for(let j=-1;j<=1;j++)line('#7784a5',3,20*j,0,0,-29)
-   c.translate(0,-30);c.rotate(-.37)
-   shape('M-42 -17 Q0 37 42 -17 Q0 -5 -42 -17Z',gradient(-18,27,'#e4e8f5','#8c9abd','#41476d'),'#242745',1.2)
-   for(let j=-4;j<=4;j++)line('#58648a',.75,0,6,j*9,-17)
-   line('#dce5fa',1.5,-42,-17,0,-4,42,-17);line('#b7c9ec',2,0,-4,0,-43,0,-51)
-   circle(0,-52,3,gold);glow(0,-52,9,'#71eaffaa')
-  })
-  // Smaller dishes form a coherent interferometer array on the ridge.
-  for(let j=0;j<7;j++){
-   const xx=W*(.12+j*.105),yy=H*(.79+(j%2)*.025),scale=.34+(j%3)*.055
-   at(xx,yy,s*scale,()=>{
-    line('#858fb1',1.6,0,0,0,-23);line('#858fb1',1,0,-13,-10,-4,10,-4)
-    c.translate(0,-23);c.rotate(-.45);shape('M-22 -9 Q0 20 22 -9 Q0 -2 -22 -9Z','#aeb9d5','#4b527a',.8)
-    line('#dce6f8',.8,-22,-9,0,-2,22,-9);line('#7f8eaf',.8,0,-2,0,-28)
-   })
-  }
-  // Cable trenches converge on the instrument building; service beacons line the track.
-  for(let j=0;j<4;j++)line(j%2?'#373858':'#74779a',.9,W*.18,H*(.89+j*.018),W*.84,H*(.892+j*.018))
-  for(let j=0;j<12;j++){const xx=W*(.08+j*.075);circle(xx,H*.91,1.3,j%3?'#75dfff':'#ffb76a');glow(xx,H*.91,4,j%3?'#75dfff88':'#ffb76a88')}
-  at(W*.42,H*.855,s*.72,()=>{
-   rect(-25,-24,50,24,'#343454');rect(-22,-21,44,17,'#5b5c82')
-   windows(-22,-19,44,13,['#d5caff','#76eaff'],.75,5)
-   rect(-4,-38,8,14,'#45466a');line('#aeb8d8',1,0,-38,0,-56);circle(0,-57,2,red);glow(0,-57,7,'#ff5260aa')
-  })
-  break
- }
+ 
  }
 }
 
@@ -2406,7 +2573,7 @@ function atlasAccents(s){
    for(let j=0;j<3;j++)rect(-4,-7+j*2,8-j,1,'#493954')
   });break
  case 24:vessel(.73,.84);beacon(.92,.686);break
- case 25:dish(.21,.948);dish(.68,.925);break
+ 
  }
 }
 </script>
@@ -2417,8 +2584,8 @@ function sight(name,a,b,size,paint,dir=1){
  if(a< -95||a>W+95)return
  at(a,b,size,()=>{
   c.scale(dir,1);c.lineCap='round';c.lineJoin='round';paint()
-  // Shared finish pass: small natural highlights and surface texture keep
-  // every wildlife sprite from reading as a flat, unlit silhouette.
+  // Subtle species-aware highlights and texture add volume without changing
+  // silhouettes, scale, or the original gameplay camera.
   if(['Gull','Crane','Macaw','Phoenix','Eagle','Puffin','Pigeon','Owl','Toucan','Raven','Bat','Pterosaur'].includes(name)){
    for(let j=0;j<4;j++){const u=j/3;line('#ffffff55',.48,-7-u*2,-1-u*1.2,-11-u*2.2,-3-u*1.1)}
    circle(7,-3,.42,'#fff8d8')
@@ -2738,7 +2905,7 @@ function marine(name,x,y,s=1,dir=1){
    }
    circle(9,-1,.86,ink)
   }
-  // Aquatic scale glints, a lateral line and fine gill accents.
+  // Fine scale glints and a lateral line for a more dimensional aquatic finish.
   for(let j=0;j<7;j++){const px=-5+j*2.2,py=.3+Math.sin(j*.7)*.45;line(j%2?'#e5ffff88':'#0a253f55',.55,px,py,px+1.4,py+1)}
   line('#d6ffff88',.7,-5,-2,0,-2.5,5,-1.5)
   for(let j=0;j<3;j++)line('#b8efff88',.6,-4+j*2,-3,-6+j*2,-5)
@@ -3446,20 +3613,7 @@ function sceneryMotion(){
   }
   if(t%20<13)for(let j=0;j<15;j++)oval(.565*W+(j-7)*5*s,H*.76+1.5*Math.cos(t*3+j),3*s,.65,'#aff6ff99')
   break
- case 25:
-  for(let i=0;i<4;i++){
-   const a=W*(.135+i*.239),b=H*(i%2?.826:.872),size=s*(i%2?.84:1.23)
-   at(a,b,size,()=>{
-    path('#aaaecb',-15,0,-3,-34,4,-34,16,0);path('#353756',-8,0,0,-22,9,0)
-    c.translate(0,-34);c.rotate(.72*Math.sin(.3*t+i))
-    line('#e6eeff',1,-26,-10,0,-36,26,-10)
-    shape('M-27 -12 Q0 19 27 -12 Q0 -4 -27 -12','#a9bcd8','#354273',1)
-    circle(0,-35,2,red);line(white,.8,-20,-10,0,0,20,-10)
-   })
-  }
-  at(travel(26,.12),H*.256+Math.sin(t*.2)*47,.6,()=>{
-   c.rotate(.35);rect(-18,-3,36,6,blue);rect(-4,-5,8,10,gold);glow(0,0,7,'#ffffff88')
-  })
+ 
  }
 }
 function serpent(a,b,s,q){
@@ -3546,10 +3700,10 @@ function rareScene(name,q){
 // Rare events roll once per round and play only in their listed landscapes.
 const rareCatalog=[
  ['Solar eclipse',50,'Daylight skies',[0,2,4,5,7,10,11,13,14,15,17,20,21,23,24]],
- ['Unidentified visitor',100,'Earth',Array.from({length:26},(_,i)=>i).filter(i=>![8,9,16,18,19].includes(i))],
+ ['Unidentified visitor',100,'Earth',Array.from({length:26},(_,i)=>i).filter(i=>![8,9,16,18,19,25].includes(i))],
  ['Leviathan',25,'Coral Beach',[7]],['Yeti',50,'Mountain peaks',[1,11,12]],['Mothership',100,'Xenora',[8]],
  ['Double rainbow',6,'Highlands or Amazon',[14,23]],
- ['Ghost galleon',5,'Pirate Cove',[21]],['Blue comet',6,'Observatory or Moon',[25,16]],
+ ['Ghost galleon',5,'Pirate Cove',[21]],['Blue comet',6,'Moon Base',[16]],
  ['Pink aurora',5,'Norway or Antarctica',[12,20]],['Sky lanterns',6,'Fuji or Angkor Wat',[11,10]],
  ['Phoenix',7,'Volcano',[6]],['Emerald meteor',5,'Prehistoric Earth',[15]],
  ['Twin dust devils',5,'Canyon or Giza',[2,5]],['Firework finale',5,'Neon Bay',[3]],
@@ -3559,12 +3713,12 @@ const rareCatalog=[
 let rolls=[]
 function rollEvents(){
  motherTagged=false
- rolls=rareCatalog.map(([,odds])=>Math.random()<1/odds?rand(roundDuration*.08,roundDuration*.76):Infinity)
+ rolls=rareCatalog.map(([,odds])=>Math.random()<1/odds?rand(4,46):Infinity)
 }
 function drawEvents(){
  sceneryMotion()
  if(mode==='play'||mode==='paused'||mode==='over'){
-  const elapsed=roundDuration-time
+  const elapsed=60-time
   for(let j=0;j<rolls.length;j++){
    const q=(elapsed-rolls[j])/8
    if(q<=0||q>=1||!rareCatalog[j][3].includes(scene))continue
@@ -3775,14 +3929,9 @@ function radar(){
  }
  c.restore()
 }
-const modeSettings={sprint:{seconds:30,label:'SPRINT'},classic:{seconds:60,label:'CLASSIC'},endurance:{seconds:90,label:'ENDURANCE'}}
-const difficultySettings={calm:{speed:.82,planes:4,mission:9},standard:{speed:1,planes:5,mission:13},ace:{speed:1.22,planes:6,mission:17}}
-let selectedMode='classic',selectedDifficulty='standard',roundDuration=60,missionGoal=13,missionProgress=0,missionDone=false
-let career={games:0,tags:0,bestStreak:0}
 let planes=[],mode='ready',time=60,pts=0,hits=0,shots=0,high=0,streak=0,longest=0,prior=0
 let keys={},cool=0,flash=0,t=0,audio,mute=false,bursts=[],bolt=[],goldTime=46
-let eventQueue=[],eventState=null,eventIndex=0,eventBannerTimer=0
-try{high=Number(localStorage.rfBest)||0;mute=localStorage.rfMute==='true';career=Object.assign(career,JSON.parse(localStorage.rfCareer||'{}'))}catch{}
+try{high=Number(localStorage.rfBest)||0;mute=localStorage.rfMute==='true'}catch{}
 const pad=n=>String(n).padStart(6,'0')
 el('best').textContent=pad(high)
 function beep(freq,end,delay=0,volume=.075){
@@ -3804,7 +3953,7 @@ function spawn(i,initial=false){
  const d=initial?(i%2?-1:1):Math.random()<.5?-1:1
  const a=initial?[.21,.83,.14,.68,.42][i]*W:(d>0?-36:W+36)
  const base=H*([.122,.54,.65,.337,.435,.23][i]+rand(-.009,.009))
- return {i,d,a,b:base,base,scale:types[i].size,tag:false,speed:types[i].speed*difficultySettings[selectedDifficulty].speed*rand(.94,1.06),phase:rand(0,tau),evasive:i===4||Math.random()<.09,evade:0,evadeCooldown:rand(1.5,4),special:Math.random()<.13,formation:0}
+ return {i,d,a,b:base,base,scale:types[i].size,tag:false,speed:types[i].speed*rand(.94,1.06),phase:rand(0,tau)}
 }
 // Each landscape has a cached terrain layer and its own changing weather.
 const locations=[
@@ -4148,14 +4297,10 @@ function fire(){
  if(p.kind==='mothership')motherTagged=true
  if(p.kind==='saucer')saucerTagged=true
  p.tag=true;hits++;streak++;longest=Math.max(longest,streak)
- const mult=Math.min(4,1+Math.floor(streak/3)),eventMult=eventState?.kind==='double'?2:1,award=Math.round((p.value??types[p.i].value)*mult*eventMult)+(p.special?100:0)
- pts+=award;flash=.48
- missionProgress++
- el('missionCount').textContent=Math.min(missionProgress,missionGoal)+'/'+missionGoal
- if(!missionDone&&missionProgress>=missionGoal){missionDone=true;pts+=1000;bursts.push({a:A,b:B,age:0,label:'MISSION +1000',bonus:true});beep(1320,2200,.08);beep(1760,2400,.18)}
- el('score').textContent=pad(pts)
+ const mult=Math.min(4,1+Math.floor(streak/3)),award=(p.value??types[p.i].value)*mult
+ pts+=award;el('score').textContent=pad(pts);flash=.48
  el('combo').textContent=streak>=2?streak+' STREAK'+(mult>1?'  ×'+mult:''):''
- bursts.push({a:A,b:B,age:0,label:(p.value?'UFO +':'+')+award+(eventMult>1?' · 2×':''),bonus:!!p.value||p.i===5||p.special||eventMult>1})
+ bursts.push({a:A,b:B,age:0,label:(p.value?'UFO +':'+')+award,bonus:!!p.value||p.i===5})
  beep(960+mult*120,1680,.05)
  if(streak%3===0)beep(1560,2200,.14)
  if(pts>high){high=pts;el('best').textContent=pad(high);try{localStorage.rfBest=high}catch{}}
@@ -4167,19 +4312,6 @@ function effects(){
   for(let k=6;k<32;k+=8){
    let a=bolt[k],b=bolt[k+1],d=k%3?-1:1
    line(cyan,1.4,a,b,a+14*d,b-5,a+11*d,b-10,a+19*d,b-16)
-  }
-  c.restore()
- }
- if(eventState){
-  c.save();
-  if(eventState.kind==='radar'){
-   const r=(t*115)%(Math.max(W,H)*1.2);c.globalAlpha=.36;circle(X,Y,r,null,cyan,2);circle(X,Y,r*.72,null,'#8afcff88',1)
-  }else if(eventState.kind==='crosswind'){
-   c.globalAlpha=.25;for(let j=0;j<15;j++){const yy=(j*37+t*85)%H;line('#a8efff',1,(j*91+t*130)%W,yy,(j*91+t*130)%W-34,yy+8)}
-  }else if(eventState.kind==='double'){
-   c.globalAlpha=.14;rect(0,0,W,H,'#ffe17b')
-  }else if(eventState.kind==='gold'){
-   c.globalAlpha=.35;for(let j=0;j<12;j++){const xx=(j*79+t*34)%W;circle(xx,(j*43+t*19)%H,2,null,gold,1)}
   }
   c.restore()
  }
@@ -4203,64 +4335,23 @@ function effects(){
  }
 }
 function hud(){
- const n=Math.ceil(time),minutes=Math.floor(n/60),seconds=n%60
- el('timer').textContent=String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0')
+ const n=Math.ceil(time)
+ el('timer').textContent=n>=60?'01:00':'00:'+String(n).padStart(2,'0')
  el('clock').style.color=n<=10?'#ff826d':white
- el('progress').style.transform='scaleX('+time/roundDuration+')'
-}
-function planGameplayEvents(){
- const pool=[
-  {kind:'formation',name:'FORMATION FLYBY',detail:'Three aircraft are flying together. Tag the whole group!',duration:8},
-  {kind:'double',name:'DOUBLE POINTS',detail:'Every aircraft tag scores 2× points.',duration:7},
-  {kind:'gold',name:'GOLDEN RUSH',detail:'Bonus aircraft are crossing the sky!',duration:8},
-  {kind:'tailwind',name:'TAILWIND',detail:'Aircraft are moving faster. Track your targets!',duration:8},
-  {kind:'crosswind',name:'CROSSWIND',detail:'A gust is pushing aircraft off their usual line.',duration:8},
-  {kind:'radar',name:'RADAR SWEEP',detail:'Targets are easier to track. Keep your streak alive!',duration:7}
- ];
- eventQueue=[];eventState=null;eventIndex=0
- const slots=[.2,.49,.76],used=[]
- for(let i=0;i<slots.length;i++){
-  let pick;do{pick=pool[Math.floor(Math.random()*pool.length)]}while(used.includes(pick.kind))
-  used.push(pick.kind);eventQueue.push({...pick,at:roundDuration*slots[i]})
- }
-}
-function startGameplayEvent(q){
- eventState={...q,until:roundDuration-time+q.duration};eventBannerTimer=3.2
- el('eventTitle').textContent=q.name;el('eventDetail').textContent=q.detail;el('eventBanner').classList.add('active')
- beep(620,980,.02);beep(980,1320,.16)
- if(q.kind==='formation'){
-  const dir=Math.random()<.5?1:-1,base=H*rand(.2,.46)
-  for(let j=0;j<3;j++){
-   const p=spawn([0,2,4][j]);p.d=dir;p.a=dir>0?-42-j*38:W+42+j*38;p.base=base+(j-1)*H*.065;p.b=p.base;p.formation=1;p.special=true;planes.push(p)
-  }
- }
- if(q.kind==='gold')for(let j=0;j<2;j++){const p=spawn(5);p.a=p.d>0?-38-j*34:W+38+j*34;p.special=true;planes.push(p)}
-}
-function updateGameplayEvents(dt){
- const elapsed=roundDuration-time
- if(eventState&&elapsed>=eventState.until){eventState=null;el('eventBanner').classList.remove('active')}
- if(eventBannerTimer>0){eventBannerTimer-=dt;if(eventBannerTimer<=0&&!eventState)el('eventBanner').classList.remove('active')}
- if(eventIndex<eventQueue.length&&elapsed>=eventQueue[eventIndex].at){startGameplayEvent(eventQueue[eventIndex]);eventIndex++}
+ el('progress').style.transform='scaleX('+time/60+')'
 }
 function begin(){
  if(mode==='play')return
  if(mode!=='paused'){
   if(mode==='over'&&!chosen)setScene(levels.filter(i=>i!==scene)[Math.floor(rand(0,levels.length-1))],false)
   chosen=false
-  roundDuration=modeSettings[selectedMode].seconds
   rollEvents()
-  time=roundDuration;pts=shots=hits=cool=flash=streak=longest=0;goldTime=roundDuration-14;prior=high
-  planGameplayEvents();eventBannerTimer=0;el('eventBanner').classList.remove('active')
-  missionGoal=Math.max(5,Math.round(difficultySettings[selectedDifficulty].mission*roundDuration/60));missionProgress=0;missionDone=false
-  el('missionLabel').textContent=modeSettings[selectedMode].label+' MISSION · TAG AIRCRAFT'
-  el('missionCount').textContent='0/'+missionGoal;el('mission').hidden=false
+  time=60;pts=shots=hits=cool=flash=streak=longest=0;goldTime=46;prior=high
   bursts=[];bolt=[];x=X;y=H*.4
-  planes=Array.from({length:difficultySettings[selectedDifficulty].planes},(_,i)=>spawn(i%5,true))
+  planes=Array.from({length:5},(_,i)=>spawn(i,true))
   el('score').textContent=pad(0);el('combo').textContent=''
   hud()
  }
- el('gameOptions').hidden=true;el('mission').hidden=false
- if(eventState)el('eventBanner').classList.add('active')
  mode='play';panel.hidden=true;pauseBtn.disabled=false
  el('progress').hidden=false;sky.style.cursor='none';el('pauseIcon').setAttribute('d','M5 3h5v18H5zm9 0h5v18h-5z')
  pauseBtn.setAttribute('aria-label','Pause')
@@ -4268,22 +4359,17 @@ function begin(){
 }
 function stop(done){
  if(mode!=='play')return
- if(done){chosen=false;career.games++;career.tags+=hits;career.bestStreak=Math.max(career.bestStreak,longest);try{localStorage.rfCareer=JSON.stringify(career)}catch{}}
- mode=done?'over':'paused';keys={};touch=null;panel.hidden=false;sky.style.cursor='';el('mission').hidden=true;el('eventBanner').classList.remove('active')
- el('gameOptions').hidden=!done
+ if(done)chosen=false
+ mode=done?'over':'paused';keys={};touch=null;panel.hidden=false;sky.style.cursor=''
  el('pauseIcon').setAttribute('d','M5 3l15 9-15 9z');pauseBtn.disabled=done
  pauseBtn.setAttribute('aria-label','Resume')
  logo.hidden=true;el('hint').hidden=true
- const accuracy=Math.round(hits*100/(shots||1)),grade=accuracy>=85?'S':accuracy>=70?'A':accuracy>=55?'B':accuracy>=35?'C':'D'
- el('info').innerHTML=done?'<b>'+(pts>prior?'NEW BEST!':'TIME UP')+' · '+grade+'</b><br>'+pts+' points · '+modeSettings[selectedMode].label+' / '+selectedDifficulty.toUpperCase()+'<br>'+hits+' tags · '+accuracy+'% accuracy · Best streak '+longest+'<br>'+(missionDone?'MISSION COMPLETE · +1000 BONUS':'Mission: '+missionProgress+'/'+missionGoal+' aircraft')+'<br>Career: '+career.games+' rounds · '+career.tags+' tags · Record streak '+career.bestStreak:'<b>PAUSED</b><br>Every 3 hits in a row adds<br>another multiplier, up to 4×.<br>Complete the mission for +1000.<br>Golden planes are worth 500.'
+ el('info').innerHTML=done?'<b>'+(pts>prior?'NEW BEST!':'TIME UP')+'</b><br>'+pts+' points · Best '+high+'<br>'+hits+' tags · '+Math.round(hits*100/(shots||1))+'% accuracy<br>Best streak '+longest:'<b>PAUSED</b><br>Every 3 hits in a row adds<br>another multiplier, up to 4×.<br>Golden planes are worth 500.'
  start.textContent=done?'PLAY AGAIN':'RESUME'
  if(done){beep(620,600);beep(480,400,.15);beep(330,300,.3)}
 }
 let touch=null
 start.onclick=begin
-
-for(const button of document.querySelectorAll('[data-mode]'))button.addEventListener('click',()=>{selectedMode=button.dataset.mode;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))})
-for(const button of document.querySelectorAll('[data-difficulty]'))button.addEventListener('click',()=>{selectedDifficulty=button.dataset.difficulty;document.querySelectorAll('[data-difficulty]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))})
 pauseBtn.onclick=()=>mode==='play'?stop(false):begin()
 el('sound').onclick=()=>{mute=!mute;try{localStorage.rfMute=String(mute)}catch{}updateSound();beep(700,900)}
 el('full').hidden=!document.fullscreenEnabled
@@ -4335,7 +4421,7 @@ el('trigger').onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);keys.fir
 el('trigger').onlostpointercapture=()=>keys.fire=false
 let held=0
 function advance(dt){
- time=Math.max(0,time-dt);hud();updateGameplayEvents(dt)
+ time=Math.max(0,time-dt);hud()
  if(time===0){stop(true);return}
  cool-=dt;flash-=dt
  for(const q of bursts)q.age+=dt
@@ -4350,13 +4436,8 @@ function advance(dt){
  }
  for(let j=planes.length-1;j>=0;j--){
   const p=planes[j]
-  p.evadeCooldown-=dt;p.evade*=Math.max(0,1-dt*2.8)
-  const focusDistance=Math.hypot(x-p.a,y-p.b)
-  if(p.evasive&&p.evadeCooldown<=0&&mode==='play'&&focusDistance<74){p.evade=(p.b<y?-1:1)*rand(22,42);p.evadeCooldown=rand(2.4,4.2);bursts.push({a:p.a,b:p.b,age:0,label:'EVASIVE!',bonus:true})}
-  const eventSpeed=eventState?.kind==='tailwind'?1.38:1
-  p.a+=dt*p.d*(W+72)*p.speed*eventSpeed*(1+(roundDuration-time)*.011)*(p.tag?1.65:1)
-  const gust=eventState?.kind==='crosswind'?Math.sin(t*4+p.phase)*18:0
-  p.b=p.base+Math.sin(t*1.85+p.phase)*(p.i===2?7:3)+Math.sin(t*2.7+p.phase)*p.evade+gust
+  p.a+=dt*p.d*(W+72)*p.speed*(1+(60-time)*.011)*(p.tag?1.65:1)
+  p.b=p.base+Math.sin(t*1.85+p.phase)*(p.i===2?7:3)
   if(p.a>W+38||p.a< -38){
    if(p.i===5)planes.splice(j,1)
    else planes[j]=spawn(p.i)
