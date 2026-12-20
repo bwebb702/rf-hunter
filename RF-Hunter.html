@@ -4125,10 +4125,10 @@ function startGameplayEvent(q){
  }
  if(q.kind==='gold')for(let j=0;j<2;j++){const p=spawn(5);p.a=p.d>0?-38-j*34:W+38+j*34;p.special=true;planes.push(p)}
 }
-function updateGameplayEvents(){
+function updateGameplayEvents(dt){
  const elapsed=roundDuration-time
  if(eventState&&elapsed>=eventState.until){eventState=null;el('eventBanner').classList.remove('active')}
- if(eventBannerTimer>0){eventBannerTimer-=1/60;if(eventBannerTimer<=0&&!eventState)el('eventBanner').classList.remove('active')}
+ if(eventBannerTimer>0){eventBannerTimer-=dt;if(eventBannerTimer<=0&&!eventState)el('eventBanner').classList.remove('active')}
  if(eventIndex<eventQueue.length&&elapsed>=eventQueue[eventIndex].at){startGameplayEvent(eventQueue[eventIndex]);eventIndex++}
 }
 function begin(){
@@ -4136,8 +4136,8 @@ function begin(){
  if(mode!=='paused'){
   if(mode==='over'&&!chosen)setScene(levels.filter(i=>i!==scene)[Math.floor(rand(0,levels.length-1))],false)
   chosen=false
-  rollEvents()
   roundDuration=modeSettings[selectedMode].seconds
+  rollEvents()
   time=roundDuration;pts=shots=hits=cool=flash=streak=longest=0;goldTime=roundDuration-14;prior=high
   planGameplayEvents();eventBannerTimer=0;el('eventBanner').classList.remove('active')
   missionGoal=Math.max(5,Math.round(difficultySettings[selectedDifficulty].mission*roundDuration/60));missionProgress=0;missionDone=false
@@ -4149,6 +4149,7 @@ function begin(){
   hud()
  }
  el('gameOptions').hidden=true;el('mission').hidden=false
+ if(eventState)el('eventBanner').classList.add('active')
  mode='play';panel.hidden=true;pauseBtn.disabled=false
  el('progress').hidden=false;sky.style.cursor='none';el('pauseIcon').setAttribute('d','M5 3h5v18H5zm9 0h5v18h-5z')
  pauseBtn.setAttribute('aria-label','Pause')
@@ -4223,7 +4224,7 @@ el('trigger').onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);keys.fir
 el('trigger').onlostpointercapture=()=>keys.fire=false
 let held=0
 function advance(dt){
- time=Math.max(0,time-dt);hud();updateGameplayEvents()
+ time=Math.max(0,time-dt);hud();updateGameplayEvents(dt)
  if(time===0){stop(true);return}
  cool-=dt;flash-=dt
  for(const q of bursts)q.age+=dt
