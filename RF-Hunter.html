@@ -1707,16 +1707,33 @@ function atlasBack(s){
    rect(a,b-7,w,7,'#f3fdff');rect(a,b-2,w,2,'#9ccbe2');rect(a,b-7,w,1,white)
   }
   break
- case 21: // Pirate Cove: far islands with palms
-  for(const [z,w] of [[.38,.12],[.62,.08],[.78,.05]]){
-   oval(W*z,H*.69,W*w,H*.035,'#3c8f86')
-   oval(W*z-4,H*.68,W*w*.7,H*.03,'#4aa58f')
-   for(let j=0;j<3;j++){
-    const a=W*(z-w*.4+j*w*.35)
-    palm(a,H*.67,Math.min(H*.056,W*w*.72),j%2?-1:1,'#236448')
-    for(let k=0;k<15;k++)oval(a+(noise()-.5)*w*W*.59,H*.677+noise()*4,3,1.6,k%2?'#256644':'#73ab5b',noise())
-   }
+ case 21: // Pirate Cove: layered island chain with coherent perspective
+  // Furthest islands are low and hazy; nearer islands gain sharper cliffs,
+  // beaches, vegetation and distinct silhouettes.
+  path('#416f78',0,H*.706,W*.12,H*.672,W*.2,H*.684,W*.29,H*.711,W*.36,H*.716)
+  path('#3b7276',W*.43,H*.713,W*.49,H*.676,W*.57,H*.681,W*.65,H*.709,W*.72,H*.714)
+  path('#376b73',W*.73,H*.716,W*.79,H*.692,W*.86,H*.698,W*.94,H*.722,W,H*.718)
+  for(const [z,w,h] of [[.14,.18,.045],[.53,.19,.052],[.84,.16,.038]]){
+   const left=W*(z-w/2),right=W*(z+w/2),top=H*(.69-h)
+   path('#315c68',left,H*.713,left+W*w*.18,top+H*.014,left+W*w*.39,top,left+W*w*.56,top+H*.012,left+W*w*.78,top+H*.02,right,H*.716)
+   path('#68968a',left+W*w*.2,top+H*.014,left+W*w*.39,top,left+W*w*.56,top+H*.012,left+W*w*.73,top+H*.025)
+   line('#9ac0a2',1,left+W*w*.2,top+H*.014,left+W*w*.39,top,left+W*w*.56,top+H*.012)
   }
+  for(const [z,w,peak] of [[.36,.16,.635],[.64,.115,.657],[.91,.085,.674]]){
+   const left=W*(z-w/2),right=W*(z+w/2),base=H*(.735+z*.006),top=H*peak
+   path('#214d4d',left,base,left+W*w*.12,top+H*.045,left+W*w*.32,top,left+W*w*.51,top+H*.018,left+W*w*.75,top+H*.04,right,base)
+   path('#4d8b78',left+W*w*.1,base-1,left+W*w*.32,top+H*.006,left+W*w*.51,top+H*.025,left+W*w*.76,top+H*.045,right,base)
+   path('#c3b27a',left+W*w*.12,base-1,left+W*w*.27,base+2,left+W*w*.66,base+2,right-W*w*.1,base)
+   for(let j=0;j<3;j++){const px=left+W*w*(.24+j*.24),py=top+H*(.018+Math.abs(j-1)*.008);palm(px,py,Math.min(H*(.043+z*.012),W*w*.34),j%2?-1:1,'#245c43')}
+   for(let j=0;j<12;j++){const px=left+W*w*(.12+noise()*.76),py=top+H*(.035+noise()*.035);oval(px,py,2.5+noise()*2,1.3,'#286247')}
+   for(let j=0;j<7;j++){const px=left+W*w*(.18+j*.1);line('#173e47',.65,px,top+H*.035,px-W*w*.025,base-2);line('#91b9a0',.55,px+2,top+H*.045,px+W*w*.015,base-3)}
+  }
+  for(const [z,scale] of [[.08,.5],[.49,.42],[.76,.56],[.98,.38]]){
+   const px=W*z,py=H*.738
+   path('#31565c',px-10*scale,py,px-5*scale,py-8*scale,px+2*scale,py-11*scale,px+9*scale,py)
+   path('#7da18e',px-5*scale,py-6*scale,px+2*scale,py-11*scale,px+6*scale,py-2*scale)
+  }
+  for(let j=0;j<32;j++){const yy=H*(.724+j*.0025);line('#b6e5d866',.55,W*(.04+(j%5)*.018),yy,W*(.95-(j%7)*.014),yy+Math.sin(j)*.5)}
   break
  case 22: // Haunted Valley: far crags with dead trees and low fog
   range(.68,.13,.6,'#3a2440','#4d2d4e',null,2)
@@ -1872,6 +1889,28 @@ function atlasFront(s){
   // Landing pad with lights
   oval(W*.86,H*.83,26*s,5*s,'#5d5b6b');oval(W*.86,H*.83,20*s,3.6*s,'#8a8899')
   for(let j=0;j<8;j++){const m=j*tau/8;glow(W*.86+Math.cos(m)*23*s,H*.83+Math.sin(m)*4.4*s,3,'#ffd66acc')}
+  // Pressurised habitat cluster with ribbed domes, portholes and an airlock.
+  at(W*.30,H*.835,s,()=>{
+   oval(0,-2,35,5,'#4b4a5b');rect(-31,-20,62,18,'#777c8d')
+   shape('M-29 -19 Q-27 -40 0 -43 Q27 -40 29 -19Z',gradient(-43,24,'#d8e4ef','#8797ad','#4b5c76'),'#30394f',1)
+   for(let j=-4;j<=4;j++)line('#f0f4f477',.7,j*5,-21,j*4.3,-37+Math.abs(j)*1.3)
+   rect(-12,-17,24,13,'#343e59');rect(-9,-14,18,8,'#6ebbd0')
+   for(let j=-7;j<=7;j+=7){circle(j,-8,1.8,'#a5f4ff');glow(j,-8,4,'#74e9ff88')}
+   rect(27,-13,13,10,'#aeb7c4');rect(30,-11,7,6,'#293b56')
+   line('#c3cbd9',1,33,-13,33,-27,39,-27,39,-3)
+  })
+  at(W*.39,H*.84,s*.72,()=>{
+   oval(0,0,19,3,'#4a4c5b');shape('M-16 -2 Q-14 -25 0 -27 Q14 -25 16 -2Z','#b8c8d7','#4a5b73',.9)
+   for(let j=-2;j<=2;j++)line('#eef7ff88',.7,j*5,-4,j*4,-22+Math.abs(j)*2)
+   circle(0,-13,3,'#78e6f5');circle(0,-13,1.2,white)
+  })
+  for(let j=0;j<5;j++)line(j%2?'#626477':'#aeb2c1',.8,W*.17,H*(.865+j*.018),W*.43,H*(.867+j*.018))
+  for(let j=0;j<6;j++){const xx=W*(.16+j*.047);rect(xx,H*.91,2,1,'#f6d879');glow(xx,H*.91,3,'#f5d87977')}
+  at(W*.52,H*.86,s*.65,()=>{
+   rect(-12,-8,24,8,'#586276');rect(-9,-16,18,8,'#d7dce3');rect(-7,-14,14,5,'#34516d')
+   for(let j of [-8,8]){circle(j,-1,3,'#25283b');circle(j,-1,1,'#a9b8c8')}
+   line('#d6e4ee',1,0,-16,0,-23);circle(0,-24,1.5,red)
+  })
   break
  }
  case 17:{ // Spaceport
@@ -1896,6 +1935,28 @@ function atlasFront(s){
   for(let x=0;x<W;x+=6){rect(x,H*.88,.8,6,'#6e7480');}
   line('#8b909a',.6,0,H*.88,W,H*.88);line('#8b909a',.6,0,H*.885,W,H*.885)
   tufts(.91,1,300,['#4c7d54','#6ea063','#365e45'],4)
+  // Full-height launch gantry, cross-bracing and service elevator.
+  at(W*.43,H*.85,s,()=>{
+   rect(-17,-112,7,112,'#596878');rect(12,-112,7,112,'#596878')
+   for(let y=-108;y<0;y+=14){rect(-17,y,36,2,'#c5cbd0');line('#d7a95e',1,-10,y,12,y+14,2);line('#d7a95e',1,12,y,-10,y+14,2);rect(-21,y-2,44,2,'#e2e5e7')}
+   rect(-25,-114,50,5,'#d7dce1');rect(-4,-121,8,8,red);line('#7c8996',1,-2,-121,-2,-145);glow(-2,-145,5,'#ff4d3eaa')
+  })
+  // Detailed launch vehicle, flame trench and marked pad apron.
+  at(W*.30,H*.84,s,()=>{
+   shape('M-7 0 L-7 -72 L-3 -87 L3 -87 L7 -72 L7 0Z','#e9edf0','#667487',.9)
+   rect(-5,-69,10,46,'#c5d4df');rect(-5,-59,10,4,red);oval(0,-65,4,6,'#3d7293');circle(1,-66,1.2,'#c6f7ff')
+   for(let j=-1;j<=1;j++)rect(j*4-1,-4,2,5,'#465160')
+   path('#e4a74d',-5,0,-2,13,0,20,2,13,5,0);glow(0,9,13,'#ffb04c99')
+  })
+  rect(W*.24,H*.842,W*.12,5,'#3d4654')
+  for(let j=0;j<10;j++)rect(W*(.245+j*.012),H*.842,5,2,j%2?'#f4bd55':'#e9e6d9')
+  // Fuel tanks, pipework, telemetry mast and approach lights.
+  at(W*.75,H*.84,s*.72,()=>{
+   for(let j=0;j<3;j++){rect(-23+j*18,-19,13,19,'#aeb8c3');oval(-16+j*18,-19,6.5,2.5,'#e2e7eb');line('#667787',1,-20+j*18,-13,-20+j*18,-3)}
+   line('#d0d8df',1,25,0,25,-56,32,-56,32,0);for(let j=0;j<5;j++)line('#738496',.8,25,-10-j*9,32,-10-j*9)
+   circle(32,-57,2,red);glow(32,-57,5,'#ff5145aa')
+  })
+  for(let j=0;j<18;j++){const xx=W*(.08+j*.047);glow(xx,H*.9,3,'#ffdb83aa');circle(xx,H*.9,1,gold)}
   break
  }
  case 20:{ // Antarctica
@@ -2027,6 +2088,32 @@ function atlasFront(s){
    line('#8b8fb3',1,16,-16,16,-28);glow(16,-28,4,'#ff4d4dcc')
   })
   for(let j=0;j<60;j++){const a=noise()*W,b=H*(.83+noise()*.16);oval(a,b,2+noise()*4,1+noise()*1.5,noise()<.5?'#2c2a4f':'#3d3366')}
+  // Main steerable dish with a deep segmented reflector and illuminated feed.
+  at(W*.77,H*.855,s*1.22,()=>{
+   oval(0,0,47,4,'#16172d88');for(let j=-1;j<=1;j++)line('#7784a5',3,20*j,0,0,-29)
+   c.translate(0,-30);c.rotate(-.37)
+   shape('M-42 -17 Q0 37 42 -17 Q0 -5 -42 -17Z',gradient(-18,27,'#e4e8f5','#8c9abd','#41476d'),'#242745',1.2)
+   for(let j=-4;j<=4;j++)line('#58648a',.75,0,6,j*9,-17)
+   line('#dce5fa',1.5,-42,-17,0,-4,42,-17);line('#b7c9ec',2,0,-4,0,-43,0,-51)
+   circle(0,-52,3,gold);glow(0,-52,9,'#71eaffaa')
+  })
+  // Smaller dishes form a coherent interferometer array on the ridge.
+  for(let j=0;j<7;j++){
+   const xx=W*(.12+j*.105),yy=H*(.79+(j%2)*.025),scale=.34+(j%3)*.055
+   at(xx,yy,s*scale,()=>{
+    line('#858fb1',1.6,0,0,0,-23);line('#858fb1',1,0,-13,-10,-4,10,-4)
+    c.translate(0,-23);c.rotate(-.45);shape('M-22 -9 Q0 20 22 -9 Q0 -2 -22 -9Z','#aeb9d5','#4b527a',.8)
+    line('#dce6f8',.8,-22,-9,0,-2,22,-9);line('#7f8eaf',.8,0,-2,0,-28)
+   })
+  }
+  // Cable trenches converge on the instrument building; service beacons line the track.
+  for(let j=0;j<4;j++)line(j%2?'#373858':'#74779a',.9,W*.18,H*(.89+j*.018),W*.84,H*(.892+j*.018))
+  for(let j=0;j<12;j++){const xx=W*(.08+j*.075);circle(xx,H*.91,1.3,j%3?'#75dfff':'#ffb76a');glow(xx,H*.91,4,j%3?'#75dfff88':'#ffb76a88')}
+  at(W*.42,H*.855,s*.72,()=>{
+   rect(-25,-24,50,24,'#343454');rect(-22,-21,44,17,'#5b5c82')
+   windows(-22,-19,44,13,['#d5caff','#76eaff'],.75,5)
+   rect(-4,-38,8,14,'#45466a');line('#aeb8d8',1,0,-38,0,-56);circle(0,-57,2,red);glow(0,-57,7,'#ff5260aa')
+  })
   break
  }
  }
@@ -2328,7 +2415,20 @@ function atlasAccents(s){
 }
 function sight(name,a,b,size,paint,dir=1){
  if(a< -95||a>W+95)return
- at(a,b,size,()=>{c.scale(dir,1);c.lineCap='round';c.lineJoin='round';paint()})
+ at(a,b,size,()=>{
+  c.scale(dir,1);c.lineCap='round';c.lineJoin='round';paint()
+  // Shared finish pass: small natural highlights and surface texture keep
+  // every wildlife sprite from reading as a flat, unlit silhouette.
+  if(['Gull','Crane','Macaw','Phoenix','Eagle','Puffin','Pigeon','Owl','Toucan','Raven','Bat','Pterosaur'].includes(name)){
+   for(let j=0;j<4;j++){const u=j/3;line('#ffffff55',.48,-7-u*2,-1-u*1.2,-11-u*2.2,-3-u*1.1)}
+   circle(7,-3,.42,'#fff8d8')
+  }else if(['Giraffe','Zebra','Deer','Reindeer','Highland cow','Wildebeest','Lion','Jaguar','Ostrich','Elephant','Monkey'].includes(name)){
+   for(let j=0;j<7;j++){const px=-8+(j%4)*4,py=-4+Math.floor(j/4)*3;line(j%2?'#fff1ce55':'#17182c38',.48,px,py,px+1.6,py-1.1)}
+   line('#fff0ce66',.65,-8,-8,-3,-9,2,-8)
+  }else{
+   for(let j=0;j<6;j++){const px=-7+j*2.5,py=-1+Math.sin(j*1.7)*1.5;oval(px,py,.62,.38,j%2?'#d9ffff99':'#ffffff66',-.35)}
+  }
+ })
 }
 function bird(name,a,b,s=1,dir=1){
  sight(name,a,b,s,()=>{
@@ -2419,6 +2519,9 @@ function bird(name,a,b,s=1,dir=1){
   line('#5d302d',.55,2,.5,length-1,.6)
   circle(1,-.6,1.28,gold);circle(1,-.6,.9,ink);circle(1.25,-.95,.32,white)
   c.restore();feathers(false)
+  // Layered scapular feathers and separated tail quills.
+  for(let j=0;j<5;j++){const px=-5+j*2.1,py=-1+Math.sin(phase+j*.7)*1.2;line(j%2?tip:cover,.72,px,py,px-3,py+3,px-6,py+3.5)}
+  for(let j=0;j<3;j++)line(tip,.85,-5-j*2,1,-13-j*3,3+Math.sin(phase+j)*1.5)
   if(parrot){
    for(let i=0;i<4;i++)oval(-4+i,-2-Math.sin(phase)*3,1,2,i%2?gold:'#24a264',-.45)
    line('#ef4334',1.6,-5,0,-21,2+Math.sin(phase))
@@ -2561,6 +2664,10 @@ function walker(name,x,y,s=1,dir=1,variant=0){
   circle(u+1,h-1,1.32,'#f6daaa')
   circle(u+1,h-1,.96,ink);circle(u+1.27,h-1.28,.32,white)
   if(cat||bull)line('#422329',.56,u+2,h+2,u+4,h+2.2,u+5,h+1.5)
+  // Fine coat grain, shoulder/hip definition and hoof highlights.
+  for(let j=0;j<9;j++){const px=-9+(j%5)*4,py=-4+Math.floor(j/5)*3;line(j%2?'#fff0c755':'#211d2d44',.55,px,py,px+1.7,py-1.25)}
+  for(let j=0;j<4;j++){const px=-9+j*5;line('#f7d8a477',.65,px,-legs*.37,px+1,-legs*.37+1.2)}
+  line('#fff0c988',.7,u-2,h-3,u+1,h-4,u+3,h-3)
  },dir)
 }
 function marine(name,x,y,s=1,dir=1){
@@ -2631,6 +2738,10 @@ function marine(name,x,y,s=1,dir=1){
    }
    circle(9,-1,.86,ink)
   }
+  // Aquatic scale glints, a lateral line and fine gill accents.
+  for(let j=0;j<7;j++){const px=-5+j*2.2,py=.3+Math.sin(j*.7)*.45;line(j%2?'#e5ffff88':'#0a253f55',.55,px,py,px+1.4,py+1)}
+  line('#d6ffff88',.7,-5,-2,0,-2.5,5,-1.5)
+  for(let j=0;j<3;j++)line('#b8efff88',.6,-4+j*2,-3,-6+j*2,-5)
  },dir)
 }
 // The shark's body stays below the surface. Only the dorsal and tail fins break it.
