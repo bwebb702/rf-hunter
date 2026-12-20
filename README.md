@@ -1,42 +1,40 @@
 # RF Hunter
 
-A browser arcade game: a 2D antenna fires RF lightning bolts at passing airplanes over pixel-art landscapes and world landmarks.
-
-![RF Hunter](RF-Hunter.png)
+A browser arcade game where you aim an antenna and fire RF lightning bolts at aircraft crossing pixel-art landscapes and world landmarks.
 
 ## Play
 
-Open `RF-Hunter.html` in any modern browser. It is a single self-contained file with no dependencies.
+Open **[RF-Hunter.html](RF-Hunter.html)** in a modern desktop or mobile browser. The game is self-contained and has no build step or external dependencies.
 
-## Project layout
+## Game modes
 
-```
-RF-Hunter.html        bundled, playable game (generated)
-rf-hunter/
-  bundle.sh           checks the JS and inlines it into ../RF-Hunter.html
-  dist/
-    index.html        page shell, styles and HUD
-    game.js           core loop, input, scoring
-    art.js            sprites and drawing helpers
-    atlas.js          newer locations, sky palettes and scenery
-    detail.js         extra background and foreground detail for the newer locations
-    ambient.js        ambient effects
-    wildlife.js       birds and other critters
-    events.js         in-game events
-*.png                 screenshots
-```
+- **Sprint — 30 seconds:** a quick, high-pressure round.
+- **Classic — 60 seconds:** the standard challenge.
+- **Endurance — 90 seconds:** a longer run with more time to build a streak.
 
-## Development
+## Skill levels
 
-Edit files in `rf-hunter/dist/`, then rebuild the single-file version (requires Node.js):
+- **Rookie:** slower aircraft and a smaller mission target.
+- **Pilot:** the standard balance.
+- **Ace:** faster aircraft, more traffic, and a tougher mission.
 
-```sh
-cd rf-hunter
-bash bundle.sh
-```
+Each round includes a tag-count mission. Complete it to earn a **1,000-point bonus**. Consecutive hits build a multiplier up to 4×, and golden aircraft are worth extra points.
 
-To play the unbundled version, serve the folder and open `index.html`:
+## Controls
 
-```sh
-cd rf-hunter/dist && python3 -m http.server 8000
-```
+| Action | Keyboard / mouse | Touch |
+|---|---|---|
+| Aim | Arrow keys or move the pointer | Drag on the playfield |
+| Fire | Space or click | Tap the playfield or FIRE |
+| Pause / resume | P or Escape | Pause button |
+| Mute | M | Sound button |
+| Full screen | F | Full-screen button |
+| Change landscape | [ and ] or the selector | Landscape selector |
+
+## Progress
+
+High score and career totals are saved locally in the browser using `localStorage`. They are not uploaded to a server.
+
+## Repository
+
+The playable release is currently maintained as the single bundled `RF-Hunter.html` file.
