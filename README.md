@@ -18,7 +18,22 @@ Open **[RF-Hunter.html](RF-Hunter.html)** in a modern desktop or mobile browser.
 - **Pilot:** the standard balance.
 - **Ace:** faster aircraft, more traffic, and a tougher mission.
 
-Each round includes a tag-count mission. Complete it to earn a **1,000-point bonus**. Consecutive hits build a multiplier up to 4×, and golden aircraft are worth extra points.
+## Aircraft and gameplay events
+
+Aircraft have more varied flight behavior: some make evasive moves, special-marked aircraft award bonus points, and formation flybys bring groups across the screen. Watch for timed round events:
+
+- **Formation Flyby:** tag all three aircraft in a coordinated group.
+- **Double Points:** tags earn twice their normal score.
+- **Golden Rush:** bonus aircraft enter the playfield.
+- **Tailwind:** aircraft move faster for a short time.
+- **Crosswind:** gusts push aircraft off their usual flight paths.
+- **Radar Sweep:** a visual radar pulse helps track the traffic.
+
+Events are selected for each round, so the sequence changes between plays. Existing landscape-specific rare events continue to appear as well.
+
+## Missions and scoring
+
+Each round includes a tag-count mission. Complete it to earn a **1,000-point bonus**. Consecutive hits build a multiplier up to 4×, and golden aircraft are worth extra points. End-of-round grades reflect accuracy.
 
 ## Controls
 
