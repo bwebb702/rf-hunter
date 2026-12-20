@@ -2697,146 +2697,120 @@ function bird(name,a,b,s=1,dir=1){
 }
 function walker(name,x,y,s=1,dir=1,variant=0){
  sight(name,x,y,s,()=>{
-  const shade=({Giraffe:'#e8a748',Zebra:'#fff1d6',Deer:'#8c4c29',Reindeer:'#8a5733','Highland cow':'#a3522a',Wildebeest:'#4a3a39',Lion:'#cc8027',Jaguar:'#e6a342',Ostrich:'#292937'})[name]
-  const phase=t*5+variant*2,long=name==='Giraffe'||name==='Ostrich'
-  const cat=['Jaguar','Lion'].includes(name),bull=['Wildebeest','Highland cow'].includes(name)
-  const stag=name==='Reindeer'||name==='Deer'
-  const legs=long?19:cat?7:stag?14:11,body=legs+6
-  oval(0,0,15,2,'#15112d55')
-  for(let j=0;j<4;j++){
-   if(j>1&&name==='Ostrich')continue
-   const x0=name==='Ostrich'?0:j<2?-7:6
-   const f=phase+j*Math.PI+(j>=2?2.6:0),lift=Math.max(0,Math.sin(f)),step=-Math.cos(f)*3.8
-   const foot=-1-3.1*lift
-   const knee=x0+step*.45+(j<2?1:-1),ankle=x0+step*.8+(j<2?-1:1)*lift*2
-   const near=j%2,coat=near?shade:'#493134'
-   line(coat,cat||bull?4.8:3.4,x0,-body+1,knee,-legs*.68)
-   line(coat,cat?2.7:1.85,knee,-legs*.68,ankle,-legs*.37,x0+step,foot)
-   if(near){oval(x0,-body+1,2.7,3.1,shade);oval(ankle,-legs*.37,1.25,1.6,coat)}
-   oval(knee,-legs*.68,1.45,1.75,coat)
-   if(near)line('#ffe3b888',.74,knee+.8,-legs*.68,ankle+.6,-legs*.37,x0+step+.5,foot)
-   if(stag)line('#dbc8a9',1.35,ankle,-legs*.37,x0+step,foot)
-   oval(x0+step+.6,foot,cat?2:1.55,.9,cat?shade:ink)
-   if(name==='Zebra')for(let i=0;i<3;i++)line(ink,1,knee-1,-legs*.68-i*2,knee+1,-legs*.68-i*2)
-  }
-  c.translate(0,-body+.55*Math.sin(phase*2))
-  line(shade,cat?2.6:1.3,-8,-2,-14,1,-16,5+3*Math.sin(phase*.55))
-  const torso=cat?'M-12 1 Q-14 -7 -6 -6 L7 -6 Q15 -5 10 4 Q6 7 0 4 L-7 5 Q-11 6 -12 1Z':
-   bull?'M-12 -2 Q-11 -6 -4 -6 Q5 -13 11 -6 L12 3 Q8 9 -3 5 L-10 4Z':
-   'M-12 0 Q-12 -8 -5 -7 L5 -6 Q12 -8 11 1 Q9 8 -1 6 Q-11 6 -12 0Z'
-  shape(torso,shade,'#301e256b',.7)
-  c.save();c.clip(new Path2D(torso))
-  rect(-14,-10,30,19,gradient(-9,16,'#fff4c969','#ffe8ab00','#3b162377'))
-  oval(-1,5,9,1.8,stag?'#e2c9a3':'#ffe8ba88')
-  for(let x of [-8,7])oval(x,-.5,3.1,4,'#ffffff1d',.25)
-  c.restore()
-  const h=long?-29:cat||bull?-2:stag?-13:-9
-  const u=long?19:stag?15:14
-  if(name==='Ostrich')line('#deb295',2.75,6,-1,12,-13,13,-25,u-1,h)
-  else{
-   path(shade,3,-5,u-4,h-2,u+1,h+1,9,4)
-   line('#ffe4a881',.85,4,-5,u-4,h-2)
-  }
-  if(name==='Lion')circle(u-1,h,7,'#783a20')
-  if(name!=='Ostrich')path(shade,u-3,h-2,u-4,h-7,u,h-3,u+1,h-7,u+2,h-1)
-  oval(u,h,4,3.7,shade)
-  oval(u+3,h+1,3,2,shade)
-  if(name==='Ostrich'){
-   oval(19,h,4,3.65,'#dec6a3');path('#ed8361',21,h-1,27,h+1,21,h+2)
-   for(let j=0;j<4;j++)oval(-11,-3-j,4,1.5,white,j*.22)
-   for(let j=0;j<7;j++)oval(-7+j,-3+Math.sin(j)*1.6,3.2,1,j%2?'#79788b':'#444058',-.55)
-   line('#efc78a',.6,21,h,25,h+1)
-   for(let j=0;j<6;j++)oval(-10+j*2,-3+j*.9,5,1.4,j<3?white:'#55556a',-.38)
-   circle(20,h-1,1.4,white)
-  }
-  if(name==='Giraffe'||name==='Jaguar'){
-   c.save();c.clip(new Path2D(torso))
-   for(let j=0;j<21;j++){
-    const x=j%7*3.6-11+(j%2)*.8,y=Math.floor(j/7)*3.5-4.5
-    if(long)path('#8e471f',x-1.45,y,x-.7,y-1.5,x+1,y-1.3,x+1.6,y+.4,x,y+1.5,x-1.3,y+1)
-    else circle(x,y,1.1,'#b66d24','#35212b',.68)
-   }
-   c.restore()
-   if(long)for(let j=0;j<7;j++)oval(7+j*1.66,-4-j*3.6,1.35,1.6,'#874222',.5)
-   else{
-    oval(u+3,h+1,2.7,1.8,'#ffe2a8')
-    for(let j=0;j<4;j++)line(ink,1,-15+j*.9,4-j*1.35,-17+j*.9,4-j*1.35)
+  const data={
+   Giraffe:['#d69a43','#70401f','#f0d6a0',17,15,2.45],
+   Zebra:['#eee8d9','#242333','#d7d1c5',13,14,3.35],
+   Deer:['#a96b3d','#593725','#e6d0a7',15,11,3.1],
+   Reindeer:['#98613e','#4e352c','#e8d4b2',14,12,2.8],
+   'Highland cow':['#a95e32','#633322','#d99a65',10,15,1.8],
+   Wildebeest:['#51464a','#25232d','#8a7770',13,14,2.9],
+   Lion:['#c78a3e','#693b25','#e6c28a',9,14,2.55],
+   Jaguar:['#d6a04e','#543222','#f0d7a0',8,15,3],
+   Ostrich:['#4b4654','#252638','#b9a99a',19,11,3.7]
+  }[name]||['#9b754d','#49352b','#d7c19a',12,12,2.7];
+  const [coat,dark,belly,legLen,bodyW,rate]=data, phase=t*rate+variant*1.73;
+  const feline=name==='Lion'||name==='Jaguar',bird=name==='Ostrich',bovine=name==='Highland cow'||name==='Wildebeest';
+  const bodyY=bird?-8:-10, bodyH=name==='Highland cow'?8:name==='Wildebeest'?7:feline?5.5:6.5;
+  oval(0,1,bodyW+3,2.2,'#17132655');
+  function limb(ax,len,offset,thick,front){
+   const q=phase+offset,reach=Math.sin(q)*3.1,lift=Math.max(0,Math.cos(q))*2.8;
+   const kx=ax+reach*.48+(front?.8:-.5),fx=ax+reach,ky=-len*.53-lift*.35,fy=-lift;
+   line(front?coat:dark,thick,ax,bodyY+3,kx,ky,fx,fy);
+   line(coat,Math.max(1,thick*.62),kx,ky,fx,fy);
+   oval(kx,ky,thick*.42,thick*.5,front?coat:dark);
+   if(!bird&&!feline){
+    line('#332b31',1.65,fx-1.5,fy,fx+.9,fy+.35,fx+2.2,fy+.1);
+   }else if(bird){
+    line('#d6b89a',1,fx,fy,fx+2.4,fy+.2,fx+3,fy-.3);
+   }else{
+    oval(fx+1,fy,2.2,1.05,coat);
    }
   }
-  if(stag){
-   const pale=name==='Reindeer'?'#fff4d5':'#f0c687'
-   shape('M5 -5 L11 -15 L16 -10 L11 -3 L9 4 L8 1 L7 4Z',gradient(-15,18,'#855132',pale),null)
-   oval(-9,-2,2.1,3.3,pale,-.55)
-   path(pale,-10,-4,-15,-6,-12,-2)
-   for(let i=0;i<9;i++)oval(-6+i*1.47,-3+Math.sin(i*2.2),.56,1,'#f2d79e99',-.7)
-   for(let d of [-1,1]){
-    const x=u+d*1.4
-    line('#523525',2,x,h-2,x-3,h-6,x-8+d*2,h-10,x-10+d*3,h-15)
-    line('#f7d79e',1.2,x,h-2,x-3,h-6,x-8+d*2,h-10,x-10+d*3,h-15)
-    for(let j=0;j<3;j++){
-     const a=x-3-j*2+d*j,b=h-6-j*1.6
-     line('#efd4a1',1,a,b,a+1.4,b-4,a+3.5,b-6)
-    }
-    line('#ffdfaa',1,x-1,h-4,x+3,h-6,x+4,h-9)
-    oval(x+d*2.5,h-3,3,1.3,shade,-d*.58)
-    oval(x+d*2.5,h-3,2,.55,pale,-d*.58)
-   }
-   oval(u+3,h+1,3.4,1.7,pale,.25)
-   line('#35202a',.6,u+2,h+1.6,u+5,h+2)
-   line(pale,.8,u-.5,h-2,u+2,h-2.4,u+3,h-1.6)
-  }
+  if(bird){limb(-1,legLen,0,1.7,false);limb(4,legLen,Math.PI,1.7,true);}
+  else{limb(-8,legLen,0,feline?3.1:bovine?3.4:2.25,false);limb(-3,legLen,Math.PI,feline?3.1:bovine?3.4:2.25,false);}
+  // Distinct torso profiles.
   if(name==='Zebra'){
-   c.save();c.clip(new Path2D(torso))
-   for(let j=-4;j<=4;j++){
-    const x=j*2.6
-    path('#252137',x-.95,-7,x+1,-7,x-j*.42+.85,-1,x+j*.28,6,x-j*.42-1,-1)
+   shape('M-15 -9 Q-14 -16 -6 -16 L5 -15 Q13 -14 14 -8 Q13 -3 5 -3 L-9 -4 Q-16 -4 -15 -9Z',gradient(-15,14,'#fffaf0','#d7d1c5','#8f8581'),dark,.65);
+  }else if(name==='Deer'||name==='Reindeer'){
+   shape('M-13 -8 Q-11 -15 -4 -15 L5 -14 Q11 -13 12 -8 Q10 -3 2 -4 L-8 -3 Q-14 -4 -13 -8Z',gradient(-13,12,belly,coat,dark),dark,.65);
+  }else if(name==='Highland cow'){
+   shape('M-16 -8 Q-17 -17 -8 -18 Q-1 -21 7 -17 Q15 -17 15 -8 Q13 -2 3 -2 L-10 -2 Q-17 -3 -16 -8Z',gradient(-18,16,'#e4a36b',coat,dark),dark,.7);
+   for(let j=0;j<19;j++){const xx=-14+(j%10)*3,yy=-14+Math.floor(j/10)*5;line(j%3?'#d78a52':'#f0bd83',.9,xx,yy,xx-1.3,yy+3.7,xx+.2,yy+6.2);}
+  }else if(name==='Wildebeest'){
+   shape('M-15 -8 Q-17 -13 -9 -16 L-2 -17 Q5 -20 10 -15 Q16 -14 14 -7 Q11 -2 2 -3 L-10 -3Z',gradient(-17,14,'#9a8980',coat,dark),dark,.75);
+   oval(8,-14,7,5,'#55464a',-.3);shape('M-13 -9 Q-17 -12 -16 -17 L-12 -18 L-8 -12Z','#322b34',null);
+  }else if(feline){
+   shape('M-15 -7 Q-15 -13 -8 -14 Q0 -16 8 -12 Q16 -10 14 -5 Q12 -1 4 -2 L-9 -2 Q-16 -2 -15 -7Z',gradient(-14,14,belly,coat,dark),dark,.7);
+  }else{
+   oval(0,bodyY,bodyW,bodyH,gradient(-8,15,belly,coat,dark));
+   if(name==='Giraffe')oval(5,-8,7,4.8,coat,-.15);
+   if(bird){
+    oval(-1,-9,10,7,'#494554');
+    for(let j=0;j<8;j++)line(j%2?'#a49aa0':'#29283b',.9,-8+j*2,-6,-10+j*2,-10.5,-12+j*1.6,-8);
+    oval(-5,-7,6,4,'#77717a',-.35);
    }
-   c.restore()
-   for(let j=0;j<5;j++)line(ink,1.2,5+j,-6-j,9+j,-2-j)
-   for(let j=0;j<6;j++)line(ink,1.3,j+4,-6-j,j+3,-9-j)
-   oval(17,-8,3,2,'#54484a')
   }
+  if(!bird){limb(7,legLen,Math.PI*.52,feline?3.1:bovine?3.5:2.3,true);limb(11,legLen,Math.PI*1.52,feline?3.1:bovine?3.5:2.3,true);}
+  // Neck and head profiles are unique to each species.
   if(name==='Giraffe'){
-   for(const d of [-1,1]){
-    line(shade,1.4,u+d*1.6,h-2,u+d*2,h-7);circle(u+d*2,h-7,1.1,'#693520')
-    oval(u+d*4,h-2,2.4,1.1,shade,-d*.5)
+   shape('M5 -13 Q9 -18 11 -26 L13 -33 Q15 -35 18 -33 L17 -27 Q15 -19 13 -12 L10 -7Z',gradient(7,18,'#f0bd69',coat,dark),dark,.65);
+   oval(17,-34,4.8,3.4,coat);oval(20,-33,2.6,1.8,'#e8b966');
+   for(let j=0;j<18;j++){const xx=-10+(j%6)*4,yy=-13+Math.floor(j/6)*3.7;oval(xx,yy,1.45,1.25,dark,.4);}
+   line(dark,1.4,16,-36,15,-41);line(dark,1.4,19,-36,20,-41);circle(15,-41,1.25,dark);circle(20,-41,1.25,dark);oval(21,-33,.7,.65,ink);
+   line(dark,2,-13,-10,-19,-5,-20,-1);
+  }else if(name==='Zebra'){
+   shape('M7 -14 Q11 -18 13 -25 L17 -28 L20 -26 L18 -20 Q16 -14 12 -10Z',coat,dark,.7);
+   oval(20,-27,4,2.7,'#e9dfd0');shape('M11 -28 L12 -33 L15 -29 L17 -33 L18 -27Z',dark,null);
+   for(let j=0;j<6;j++)line(dark,1.2,7+j*.8,-15-j*1.7,12+j*.8,-14-j*1.7);
+   c.save();c.beginPath();c.ellipse(-1,-10,13,6.4,0,0,tau);c.clip();
+   for(let j=-5;j<=5;j++){const xx=j*2.45;line(dark,1.8,xx-2,-17,xx+.3,-11,xx-1.5,-4);}c.restore();
+   oval(20,-28,.75,.75,ink);line(dark,1.8,-13,-10,-18,-5,-20,-1);
+  }else if(name==='Deer'||name==='Reindeer'){
+   shape('M5 -12 Q9 -17 11 -23 L15 -25 L18 -22 L16 -17 Q13 -11 11 -8Z',coat,dark,.65);
+   oval(17,-24,4.2,2.8,coat);oval(20,-23,2.2,1.35,'#5a342b');oval(16,-25,.7,.7,ink);
+   if(name==='Reindeer'){
+    shape('M15 -26 Q11 -32 8 -35 Q6 -39 9 -41 Q12 -38 12 -34 Q15 -39 18 -40 Q20 -37 16 -33 Q22 -36 23 -33 Q20 -29 16 -29Z','#d9c9ad','#624b3b',.8);
+    shape('M14 -25 Q12 -30 5 -31 Q2 -34 5 -36 Q9 -33 13 -31 Q11 -36 14 -38 Q17 -35 15 -30Z','#e9d8b9','#624b3b',.7);
+   }else{
+    line('#f0d3a0',1.6,15,-26,13,-31,10,-34);line('#f0d3a0',1.6,13,-31,9,-32,7,-35);
+    line('#f0d3a0',1.6,15,-26,18,-31,22,-34);line('#f0d3a0',1.6,18,-31,17,-35,19,-37);
    }
-   for(let i=0;i<9;i++)line('#703818',1.65,5+i*1.25,-6-i*2.55,3+i*1.25,-7-i*2.55)
-   oval(u+3,h+1,2.8,1.8,'#fac87b')
-  }
-  if(bull){
-   for(let j=-8;j<10;j++){
-    const h=2+2*Math.sin(j*3.8)
-    line(name==='Highland cow'?'#dd8546':'#867164',.8,j,-3,j-1,h,j-2,h+2)
-   }
-   if(name==='Wildebeest')for(let j=0;j<6;j++)path('#231f27',j-2,-6,j,-6,j-2,2)
-   for(const d of [-1,1])line('#fedca5',1.45,u,h-3,u+d*5,h-5,u+d*7,h-9)
-   for(let j=0;j<9;j++)line('#291923',1,3+j,-5,2+j,-9+Math.sin(j))
-   for(let j=0;j<6;j++)line('#281927',1,u-4+j,h+1,u-5+j,h+6+Math.sin(j))
-   oval(u+3,h+1,3,2,'#30232b')
-  }
-  if(name==='Lion'){
-   for(let j=0;j<16;j++){
-    const a=tau*j/16
-    oval(13+6*Math.cos(a),h+6*Math.sin(a),2.7,1.35,j%2?'#884126':'#a95223',a)
-   }
-   for(let j=0;j<13;j++){
-    const angle=tau*j/13
-    line('#ffb66399',.6,13+4*Math.cos(angle),h+4*Math.sin(angle),13+7*Math.cos(angle),h+7*Math.sin(angle))
-   }
-   circle(11,h-4,1.6,'#ebb366');oval(16,h+1,2.6,1.7,'#ffe1a1')
-   oval(-16,5+3*Math.sin(phase*.55),1.7,2.5,'#623224')
-   for(let j=0;j<3;j++)line('#ffefd290',.4,16,h+1,21,h+j)
-  }
-  if(name!=='Ostrich')circle(u+5,h+.4,.94,ink)
-  circle(u+1,h-1,1.32,'#f6daaa')
-  circle(u+1,h-1,.96,ink);circle(u+1.27,h-1.28,.32,white)
-  if(cat||bull)line('#422329',.56,u+2,h+2,u+4,h+2.2,u+5,h+1.5)
-  // Fine coat grain, shoulder/hip definition and hoof highlights.
-  for(let j=0;j<9;j++){const px=-9+(j%5)*4,py=-4+Math.floor(j/5)*3;line(j%2?'#fff0c755':'#211d2d44',.55,px,py,px+1.7,py-1.25)}
-  for(let j=0;j<4;j++){const px=-9+j*5;line('#f7d8a477',.65,px,-legs*.37,px+1,-legs*.37+1.2)}
-  line('#fff0c988',.7,u-2,h-3,u+1,h-4,u+3,h-3)
- },dir)
+   line(dark,1.7,-12,-10,-17,-5,-18,-1);
+  }else if(name==='Highland cow'){
+   shape('M7 -13 Q10 -18 12 -22 L17 -24 L20 -21 L18 -16 Q15 -11 12 -8Z',coat,dark,.7);
+   oval(19,-21,5.2,4.2,'#c17a4d');oval(22,-19,2.5,1.8,'#9a5a3d');
+   shape('M15 -23 Q10 -28 8 -25 Q9 -21 15 -20Z','#e9d4a7','#74553b',.8);shape('M20 -23 Q25 -29 27 -25 Q26 -21 21 -20Z','#e9d4a7','#74553b',.8);
+   for(let j=0;j<7;j++)line('#d58b55',1.2,8+j*1.5,-20,7+j*1.5,-25,9+j*1.5,-27);
+   oval(22,-21,.7,.7,ink);line('#6c3828',2.2,-14,-9,-19,-5,-20,-1);
+  }else if(name==='Wildebeest'){
+   shape('M7 -14 Q12 -19 14 -24 L19 -25 L22 -22 L19 -17 Q16 -12 13 -9Z',coat,dark,.7);
+   oval(21,-23,4.7,3.6,'#4b4146');shape('M16 -25 Q11 -31 14 -33 Q18 -32 19 -27 Q22 -32 25 -31 Q26 -27 21 -24Z','#3a343b','#24212a',.8);
+   for(let j=0;j<6;j++)line('#28242c',1,8+j,-14,7+j,-19,9+j,-22);
+   oval(24,-24,.7,.7,ink);line('#28252d',2.3,-13,-10,-19,-7,-21,-2);
+  }else if(name==='Lion'){
+   for(let j=0;j<18;j++){const a=tau*j/18;oval(14+6.4*Math.cos(a),-15+6.4*Math.sin(a),3.1,2.1,j%2?'#9b5528':'#754020',a);}
+   oval(18,-15,5,4.1,'#d49a4d');oval(22,-13,3,2.2,'#e9c17d');oval(19,-17,.8,.8,ink);oval(23,-13,.8,.7,'#39252b');
+   for(let j=0;j<7;j++)line('#f1bd70',.7,11+j*.9,-18,13+j*.9,-21,15+j*.8,-22);
+   shape('M-14 -8 Q-19 -12 -19 -17 Q-16 -15 -14 -13Z',dark,null);
+  }else if(name==='Jaguar'){
+   shape('M7 -12 Q11 -17 14 -22 L18 -24 L21 -21 L18 -16 Q15 -11 12 -8Z',coat,dark,.65);
+   oval(20,-22,4.8,3.3,coat);oval(23,-21,2.2,1.5,'#e7c27a');oval(17,-25,1.5,2,'#4b3029');oval(23,-25,1.5,2,'#4b3029');oval(21,-23,.7,.7,ink);
+   c.save();c.beginPath();c.ellipse(0,-10,15,6,0,0,tau);c.clip();
+   for(let j=0;j<17;j++){const xx=-12+(j%6)*4.5,yy=-14+Math.floor(j/6)*3.4;c.beginPath();c.arc(xx,yy,1.35,0,tau);c.strokeStyle='#68401f';c.lineWidth=.9;c.stroke();circle(xx,yy,.45,'#68401f');}c.restore();
+   for(let j=0;j<4;j++)line(dark,1.1,-15+j,-7-j,-19+j,-4-j);
+   line(dark,2.2,-13,-8,-18,-4,-19,1);
+  }else if(name==='Ostrich'){
+   line('#bd927b',3.1,5,-11,10,-19,12,-28,16,-33);oval(17,-34,4.1,3,'#b99b8b');oval(20,-33,2.2,1.25,'#d7b8a0');oval(16,-35,.7,.7,ink);shape('M20 -34 L25 -33 L20 -32Z','#b76d4e',null);
+   for(let j=0;j<8;j++)line(j%2?'#bdb2b4':'#393748',.9,-9+j*2,-10,-12+j*2,-13,-14+j*1.8,-11);
+   line(dark,1.4,-8,-7,-15,-3,-20,1);
+  }else if(name==='Giraffe'){/* handled above */}
+  // Fine surface detail, species-specific markings and mane/coat texture.
+  if(name==='Giraffe'){for(let j=0;j<12;j++){const xx=-9+(j%6)*3.5,yy=-14+Math.floor(j/6)*4;shape('M-1 -1 L.5 -1.5 1.5 .3 .2 1.5 -1 1Z',dark,null);c.save();c.translate(xx,yy);c.restore();}}
+  if(name==='Highland cow'){for(let j=0;j<9;j++)line('#d98b55',1,-10+j*2,-18,-11+j*2,-23,-9+j*2,-26);}
+  if(name==='Lion'||name==='Jaguar'){for(let j=0;j<7;j++)line('#f4d29a66',.6,-8+j*2,-7,-7+j*2,-9);}
+  if(bird){for(let j=0;j<5;j++)line(j%2?'#d0c4c4':'#393748',1.4,-8+j*1.7,-7,-15+j*1.7,-3,-20+j*2,1);}
+  oval(0,-2,bodyW*.45,1.4,'#fff1d044');
+ });
 }
 function marine(name,x,y,s=1,dir=1){
  sight(name,x,y,s,()=>{
