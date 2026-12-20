@@ -1021,7 +1021,7 @@ const atlas=[
  ['Scottish Highlands','Rolling fog','Drizzle','High winds'],
  ['Prehistoric Earth','Ash fall','Warm rain','Jungle mist'],
  ['Moon Base','Meteor drift','Lunar dust','Solar wind'],
- ['Spaceport','Morning haze','Showers','Crosswind'],
+ ['Spaceport','Morning haze','Showers','Light breeze'],
  null,null, // Retired scene IDs 18 and 19.
  ['Antarctica','Snowfall','Ice fog','Blizzard'],
  ['Pirate Cove','Sea mist','Tropical storm','Trade winds'],
@@ -3573,17 +3573,7 @@ function sceneryMotion(){
   astronaut(.74*W,.825*H,s*.86);break
  }
  case 17:spaceflight(s);break
- case 20:{
-  const q=t%18
-  if(q<7){
-   const y=Math.min(1,q/4)
-   at(W*.36,H*(.696+y*y*.07),s,()=>{c.rotate(y*.7);path('#9edaf4',-13,8,-11,-24,9,-21,13,9);path(white,-11,-24,9,-21,-3,-13)})
-   spray(W*.36,H*.77,q-3.64,s)
-  }
-  at(travel(43,.32),H*.816+Math.cos(t),s,()=>{
-   path('#89cbe3',-31,0,-20,-18,-3,-23,12,-8,22,-14,35,0);path(white,-31,0,-20,-18,-3,-23,-10,-4)
-  });break
- }
+
  case 21:vessel(W*(.35+.105*Math.sin(t*.23)),H*.855+Math.sin(t*2)*1.4,s*1.22,'pirate')
   at(W*.922,H*.818-6*s,.74*s,()=>{glow(0,0,18,'#ffc400cc');rect(-8,-5,17,10,'#994526');rect(-8,-3,17,2,gold);rect(-2,-4,4,5,gold)});break
  case 22:for(let i=0;i<3;i++)ghost(.54*W+i*W*.126,H*.706+Math.sin(t*2+i)*13,s*.78);break
